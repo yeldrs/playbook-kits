@@ -2,7 +2,7 @@
 
 Backlog dans le dépôt : `docs/BACKLOG.md`, identifiants stables, archive des tâches finies, contrôle avant commit, skill `/done`. Aucun Notion. Extrait d'un projet qui l'utilise, testé sur un dépôt jetable (gabarit, contrôles) et sur un projet réel.
 
-Option Notion : suivre `../v2/README.md` (mêmes outils, mêmes SHA-256), à part et sur accord.
+Option Notion : suivre `../v4/README.md`, à part et sur accord. v4 réutilise les outils de v3 (mêmes fichiers) et n'ajoute que ce qui sert à Notion. Ne pas utiliser v2 avec v3 (conflit de `core.hooksPath`).
 
 ## Prérequis
 Node 18 ou plus, git.
