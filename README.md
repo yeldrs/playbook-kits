@@ -11,9 +11,10 @@ Kit de lancement pour un agent de code : cadrer un projet (neuf ou existant), pu
    git switch -c playbook/rattachement
    ```
    Pas de git : copie le dossier entier et travaille dans la copie.
+   `START.md` vérifie le tag et la branche, et s'arrête s'il en manque un.
 2. **Télécharger le kit** dans un sous-dossier du projet (cmd, PowerShell ou bash) :
    ```
-   git clone --depth 1 --branch launch-v2 https://github.com/yeldrs/playbook-kits _playbook
+   git clone --depth 1 --branch launch-v3 https://github.com/yeldrs/playbook-kits _playbook
    ```
 3. **Faire ignorer le dossier par git** (exclusion locale, rien n'est versionné) :
    - bash ou cmd : `echo _playbook/>> .git/info/exclude` (cmd : `.git\info\exclude`)
