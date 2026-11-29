@@ -40,4 +40,4 @@ AGENTS IA UTILISÉS : [LISTE]. Si je ne te l'ai pas donnée, demande-la-moi avan
 
 8. CONTRÔLE : relis ce que tu as créé. Retire tout ce qui n'a pas de source. Refais les mesures de l'étape 1 et compare-les au budget cible.
 
-RENDU : arborescence finale, mesures avant et après (octets, estimation de tokens, lignes, nombre de skills), kits installés avec leurs écarts, ce qui est volontairement laissé de côté, ce qui n'est pas testé. Termine en me demandant si je veux garder ou supprimer `_playbook/` ; tu ne le supprimes pas sans mon accord.
+RENDU : arborescence finale, mesures avant et après (octets, estimation de tokens, lignes, nombre de skills), kits installés avec leurs écarts, ce qui est volontairement laissé de côté, ce qui n'est pas testé. Termine en me demandant si je veux garder ou supprimer `_playbook/` ; tu ne le supprimes pas sans mon accord. Si je le garde, rappelle-moi de le supprimer après mon contrôle et ma fusion (il ne sert plus au projet, sauf pour installer plus tard un kit optionnel), avec la commande exacte pour mon shell : PowerShell `Remove-Item -Recurse -Force _playbook`, cmd `rmdir /s /q _playbook`, bash `rm -rf _playbook`.
