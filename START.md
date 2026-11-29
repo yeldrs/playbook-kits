@@ -56,17 +56,21 @@ Puis lis `prompts/01-cadrage.md` et exécute-le tel quel.
 - « GO : lancer la mise en place avec <agent principal> dans un nouveau terminal (recommandé) » ;
 - « Plus tard » : donne la commande à copier, en une ligne.
 
-Sur GO, ouvre un nouveau terminal dans le dossier du projet, qui lance l'agent principal avec le prompt `Lis _playbook/START.md et suis-le.` :
+Sur GO : voir « Lancer l'agent principal » ci-dessous.
+
+## Session de mise en place (`CADRAGE.md` présent)
+
+1. **Contexte.** Relis `_playbook/local/SESSION.md` (mode, agent principal, autres agents), sans redemander. Fichier absent (cadrage fait avec un kit plus ancien) : reprends le mode de la ligne `Mode :` en tête de `_playbook/local/AUDIT.md` s'il y en a une, puis fenêtre « Agents » avec seulement ce qui manque (agent principal, autres agents, mode s'il n'a pas été trouvé sur un projet existant), et écris `SESSION.md`.
+2. **Bon agent ?** Si tu n'es pas l'agent principal, tu ne fais pas la mise en place. Fenêtre « Mise en place à lancer » : une phrase de contexte, puis « GO : lancer la mise en place avec <agent principal> dans un nouveau terminal (recommandé) » ou « Plus tard » (commande à copier). Sur GO : voir « Lancer l'agent principal ».
+3. **Mise en place.** Tu es l'agent principal : lis `prompts/02-mise-en-place.md` et exécute-le tel quel.
+
+## Lancer l'agent principal
+
+Ouvre un nouveau terminal dans le dossier du projet, qui lance l'agent principal avec le prompt `Lis _playbook/START.md et suis-le.` :
 - Claude Code : `claude "Lis _playbook/START.md et suis-le."` (session interactive avec prompt initial).
 - Autre agent : vérifie dans sa documentation comment lui passer un prompt au démarrage. Introuvable : « Plus tard ».
 - Windows : nouvelle fenêtre PowerShell, par exemple `Start-Process powershell -WorkingDirectory <dossier du projet> -ArgumentList "-NoExit -Command claude 'Lis _playbook/START.md et suis-le.'"` (depuis un autre shell, passe par `powershell.exe`). macOS : `osascript -e 'tell application "Terminal" to do script "cd <dossier du projet> && claude \"Lis _playbook/START.md et suis-le.\""'`. Linux : « Plus tard ».
 - Le lancement échoue ou tes permissions l'interdisent : donne la commande à copier. Puis arrête la session.
-
-## Session de mise en place (`CADRAGE.md` présent)
-
-Relis `_playbook/local/SESSION.md` (mode, agent principal, autres agents), sans redemander. Si tu n'es pas l'agent principal : arrêt, une phrase, et la commande pour le lancer. Fichier absent (cadrage fait avec un kit plus ancien) : reprends le mode de la ligne `Mode :` en tête de `_playbook/local/AUDIT.md` s'il y en a une, sans redemander. Puis fenêtre « Agents » avec seulement ce qui manque : agent principal, autres agents, et le mode s'il n'a pas été trouvé (projet existant). Écris ensuite `SESSION.md`.
-
-Puis lis `prompts/02-mise-en-place.md` et exécute-le tel quel.
 
 ## Toujours
 
