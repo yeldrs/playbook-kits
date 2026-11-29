@@ -64,7 +64,7 @@ Sur GO, ouvre un nouveau terminal dans le dossier du projet, qui lance l'agent p
 
 ## Session de mise en place (`CADRAGE.md` présent)
 
-Relis `_playbook/local/SESSION.md` (mode, agent principal, autres agents), sans redemander. Si tu n'es pas l'agent principal : arrêt, une phrase, et la commande pour le lancer. Fichier absent : fenêtre « Agents » (agent principal, autres agents, et le mode pour un projet existant), puis écris-le.
+Relis `_playbook/local/SESSION.md` (mode, agent principal, autres agents), sans redemander. Si tu n'es pas l'agent principal : arrêt, une phrase, et la commande pour le lancer. Fichier absent (cadrage fait avec un kit plus ancien) : reprends le mode de la ligne `Mode :` en tête de `_playbook/local/AUDIT.md` s'il y en a une, sans redemander. Puis fenêtre « Agents » avec seulement ce qui manque : agent principal, autres agents, et le mode s'il n'a pas été trouvé (projet existant). Écris ensuite `SESSION.md`.
 
 Puis lis `prompts/02-mise-en-place.md` et exécute-le tel quel.
 
