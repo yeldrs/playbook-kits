@@ -13,7 +13,7 @@ Kit de lancement pour un agent de code : cadrer un projet (neuf ou existant), pu
    Pas de git : copie le dossier entier et travaille dans la copie.
 2. **Télécharger le kit** dans un sous-dossier du projet (cmd, PowerShell ou bash) :
    ```
-   git clone --depth 1 --branch launch-v1 https://github.com/yeldrs/playbook-kits _playbook
+   git clone --depth 1 --branch launch-v2 https://github.com/yeldrs/playbook-kits _playbook
    ```
 3. **Faire ignorer le dossier par git** (exclusion locale, rien n'est versionné) :
    - bash ou cmd : `echo _playbook/>> .git/info/exclude` (cmd : `.git\info\exclude`)
@@ -42,7 +42,7 @@ Ton outil charge au démarrage le `CLAUDE.md`, l'`AGENTS.md`, les skills et les 
 
 ## Versions
 
-- Le tag `launch-vN` fige le kit entier. Un kit de fonctionnalité a son propre dossier versionné (`backlog-sync/v3`, `anti-attribution/v1`) et son tag. Les tags sont créés par toi (l'agent ne pousse pas de tag).
+- Le tag `launch-vN` fige le kit entier. Un kit de fonctionnalité a son propre dossier versionné (`backlog-sync/v3`, `backlog-sync/v4` pour l'option Notion, `anti-attribution/v1`) et son tag. Les tags sont créés par toi (l'agent ne pousse pas de tag).
 - Ce dépôt est la source de vérité des prompts de lancement. Le playbook Notion garde la méthode et pointe ici.
 
 ## Non testé

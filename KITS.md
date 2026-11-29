@@ -18,7 +18,8 @@ Un kit est un ensemble de fichiers prêts à installer, figé par un tag. L'agen
 - [ ] STOP utilisateur : `git config core.hooksPath .githooks`.
 
 ### Option Notion (à part, sur accord)
-- [ ] Suivre `_playbook/backlog-sync/v2/README.md` (mêmes outils). Actions réservées à l'utilisateur : créer les deux intégrations, exporter `NOTION_REF_GENERIC_TOKEN` et `NOTION_REF_PROJECT_TOKEN`, lancer `bash tools/install-hooks.sh`. L'agent n'écrit jamais un token.
+- [ ] Suivre `_playbook/backlog-sync/v4/README.md`, après v3 (v4 réutilise ses outils et n'ajoute que le post-commit dans `.githooks/`, le fragment de settings, le `/done` avec Notion et `docs/NOTION_REF.md`). Vérifier son `SHA256SUMS`. Actions réservées à l'utilisateur : créer les deux intégrations, exporter `NOTION_REF_GENERIC_TOKEN` et `NOTION_REF_PROJECT_TOKEN`. Aucun `core.hooksPath` à changer. L'agent n'écrit jamais un token.
+- [ ] Ne pas installer `backlog-sync/v2` : son `install-hooks.sh` bascule `core.hooksPath` sur `tools/hooks` et coupe le contrôle du backlog et l'anti-signature. v2 reste dans le dépôt pour référence.
 
 ## Kit : anti-attribution (v1)
 

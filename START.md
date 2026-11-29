@@ -34,4 +34,4 @@ Tu n'as besoin ni de Notion ni du réseau, sauf si un kit retenu l'exige (voir `
 - `prompts/03-anti-attribution.md` : installe le kit anti-signature IA (4 couches), appliqué par la mise en place.
 - `KITS.md` : kits optionnels et leur procédure.
 - `anti-attribution/` : fichiers du kit anti-signature (v1).
-- `backlog-sync/` : fichiers du kit backlog (v3 fichier seul, v2 option Notion).
+- `backlog-sync/` : fichiers du kit backlog (v3 fichier seul, v4 option Notion ; v1 et v2 pour référence, à ne pas installer).
