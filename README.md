@@ -23,8 +23,10 @@ Tout ce qui est technique est automatique : téléchargement au dernier tag (jam
 4. « Cadrage terminé » : GO, et l'agent ouvre un nouveau terminal avec ton agent principal, déjà lancé sur la mise en place. Ou « Plus tard », avec la commande à copier.
 
 **Session 2, mise en place** (ton agent principal) :
-1. « Plan de mise en place » : le plan à valider, et les points à trancher.
-2. « Fin de la mise en place » : les actions qui te reviennent (avec la commande exacte), et garder ou supprimer le kit.
+1. « Lancer l'essai » : le plan en quelques lignes, et les points à trancher.
+2. Il construit sur une branche d'essai, teste et remesure.
+3. « Garder l'optimisation ? » : le bilan avant/après mesuré, puis Oui (intégré), Non (tout redevient comme avant, l'essai est archivé sous un tag) ou Ajuster (tu dis quoi, il refait et remesure).
+4. « Fin de la mise en place », après Oui : les actions qui te reviennent (avec la commande exacte), et garder ou supprimer le kit.
 
 Ensuite : `git diff pre-playbook --stat`, lint, build et `node tools/backlog-check.js`, puis tu fusionnes toi-même et tu supprimes `_playbook/`.
 
