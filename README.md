@@ -4,20 +4,14 @@ Kit de lancement pour un agent de code : cadrer un projet (neuf ou existant), pu
 
 ## Utiliser
 
-1. **Projet existant : sécuriser d'abord.** Dans le dossier du projet, git propre, puis :
-   ```
-   git tag pre-playbook
-   git bundle create ../sauvegarde.bundle --all
-   git switch -c playbook/rattachement
-   ```
+1. **Projet existant : rien à préparer.** L'agent sécurise le dépôt lui-même sur ton seul « ok » : tag `pre-playbook`, bundle à côté du dossier du projet, branche dédiée (`playbook/rattachement`, ou le format de branche imposé par les instructions du projet). Il s'arrête seulement si des fichiers suivis sont modifiés. Les fichiers non suivis ne sont pas dans le bundle : il te les liste.
    Pas de git : copie le dossier entier et travaille dans la copie.
-   `START.md` vérifie le tag et la branche, et s'arrête s'il en manque un.
 2. **Lancer l'agent** à la racine du projet (pas dans un sous-dossier) et coller ce prompt. Il est le même pour chaque projet et chaque version du kit :
    ```
    Règle dure : tu ne sors pas de ce dossier, sauf si je te le demande pour un chemin précis et que tu me demandes confirmation.
    1. Trouve le dernier tag du kit : git ls-remote --tags https://github.com/yeldrs/playbook-kits "launch-v*". Prends le numéro le plus élevé (launch-v10 passe après launch-v9). Dis-moi lequel.
    2. Si _playbook/ n'existe pas : git clone --depth 1 --branch <ce tag> https://github.com/yeldrs/playbook-kits _playbook. Rien d'autre.
-   3. Si _playbook/ existe : sa version est git -C _playbook describe --tags --exact-match, seulement si _playbook/.git existe (sinon « inconnue »). Même tag : passe à 4. Plus ancien ou inconnu : dis-le-moi et attends. Sur mon accord, et seulement si _playbook/.git existe : git -C _playbook fetch --depth 1 origin tag <ce tag>, puis git -C _playbook checkout <ce tag>. Tu ne supprimes rien.
+   3. Si _playbook/ existe : sa version est git -C _playbook describe --tags --exact-match, seulement si _playbook/.git existe (sinon « inconnue »). Même tag : passe à 4. Plus ancien, et _playbook/.git existe : mets-le à jour sans attendre (git -C _playbook fetch --depth 1 origin tag <ce tag>, puis git -C _playbook checkout <ce tag>), tu ne supprimes rien, et dis-le-moi. Version inconnue : dis-le-moi et attends.
    4. Lis _playbook/START.md et suis-le.
    ```
    Le kit est téléchargé au dernier tag, jamais depuis `main`. L'agent l'exclut de git lui-même et vérifie qu'il ne refait pas une mise en place déjà faite.

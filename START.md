@@ -17,7 +17,7 @@ Le projet a peut-être déjà des fichiers d'instructions (CLAUDE.md, AGENTS.md,
 - Ces fichiers sont de la matière à auditer : tu les lis, tu les mesures, tu ne les modifies pas avant mon accord sur la proposition d'architecture.
 - Toute contradiction entre eux et ce kit est listée dans ton rapport. Tu ne la tranche pas.
 - Si un hook ou un skill du projet se déclenche pendant la session et modifie un fichier : STOP, dis-le-moi.
-- Si les instructions du projet imposent aux agents un worktree, une branche dédiée ou un autre lieu de travail : dis-le-moi avant l'audit et demande-moi où travailler. Ne choisis pas seul.
+- Si les instructions du projet imposent aux agents un nom de branche : applique-le à la branche de sauvegarde (étape 1) et dis-le-moi. Si elles imposent un worktree ou un autre lieu de travail : dis-le-moi avant l'audit et demande-moi où travailler. Ne choisis pas seul.
 - Encodage : lis et écris en UTF-8 (sous PowerShell, `-Encoding UTF8`). Sans cela les accents sont corrompus et les constats faux.
 
 ## Accès
@@ -34,11 +34,13 @@ Tu n'as besoin ni de Notion ni du réseau, sauf si un kit retenu l'exige (voir `
    b. comparer le dépôt à cette version du kit, en lecture seule, et me rendre les écarts dans le chat ;
    c. reprendre une étape précise que je te nomme (par exemple une mise en place interrompue), avec les arrêts habituels.
    Aucune trace : passe à l'étape 1.
-1. Projet existant : vérifie la sauvegarde avant toute autre lecture. Le dossier contient déjà un projet s'il a autre chose que `_playbook/` et des fichiers de contexte (même critère que l'aiguillage du cadrage). Dans ce cas, en lecture seule :
+1. Projet existant : vérifie la sauvegarde avant toute autre lecture. Le dossier contient déjà un projet s'il a autre chose que `_playbook/` et des fichiers de contexte (même critère que l'aiguillage du cadrage). Dans ce cas, en lecture seule, sauf la sauvegarde ci-dessous :
    - `git rev-parse --is-inside-work-tree` : pas de dépôt git, STOP, demande-moi de confirmer que tu travailles dans une copie du dossier.
-   - `git tag -l pre-playbook` : vide, STOP, dis-moi de sécuriser d'abord (tag `pre-playbook`, bundle, branche dédiée, voir le README du kit).
-   - `git branch --show-current` : `main`, `master`, la branche par défaut du dépôt (`git symbolic-ref --short refs/remotes/origin/HEAD` donne `origin/<nom>` : compare avec `<nom>` ; sans remote, la commande échoue, ignore ce point) ou un HEAD détaché (sortie vide), STOP, dis-moi de passer sur une branche dédiée (`playbook/rattachement`).
-   - Tu ne crées ni tag ni branche toi-même. Le bundle est hors du dossier : tu ne le vérifies pas, rappelle-le-moi seulement.
+   - SAUVEGARDE. Déjà faite si le tag `pre-playbook` existe et que la branche courante n'est ni `main`, ni `master`, ni la branche par défaut du dépôt (`git symbolic-ref --short refs/remotes/origin/HEAD` donne `origin/<nom>` : compare avec `<nom>` ; sans remote, ignore ce point), ni un HEAD détaché (`git branch --show-current` vide). Dans ce cas, continue. Sinon, fais-la toi-même :
+     · Fichiers suivis modifiés (`git status --porcelain --untracked-files=no` non vide) : STOP, liste-les, demande-moi de les commiter ou de les mettre de côté. Tu n'y touches pas.
+     · Branche : `playbook/rattachement`, ou le format imposé par les instructions du projet (par exemple `agent/<outil>-<tâche>` donne `agent/<ton outil>-playbook-rattachement`). Si elle existe déjà, tu bascules dessus sans la recréer.
+     · Montre-moi en un seul message les commandes exactes, et la liste des fichiers non suivis (lignes `??` de `git status --porcelain`) en précisant qu'ils ne sont pas dans le bundle. Sur mon seul « ok » : `git tag -a pre-playbook -m "Etat avant playbook"` (sauf si le tag existe déjà), `git bundle create ../<nom du dossier du projet>-pre-playbook.bundle --all` (seule sortie du dossier, autorisée par cet accord et pour ce chemin seulement), puis `git switch -c <branche>` ou `git switch <branche>`.
+     · Vérifie ensuite : tag présent, branche courante, `git bundle verify` sur le bundle. Tout est bon : continue sans redemander. Un échec : STOP, dis-le-moi.
    - ENVIRONNEMENT DÉJÀ STRUCTURÉ, en lecture seule. Relève ce qui existe dans chacune de ces familles, avec le chemin :
      · instructions d'agents : `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.github/copilot-instructions.md` ;
      · config d'agents : `.claude/` (settings, skills, commands, agents), `.opencode/`, `opencode.json` ;
