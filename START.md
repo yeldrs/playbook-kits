@@ -40,22 +40,31 @@ Tu n'as besoin ni de Notion ni du réseau, sauf si un kit retenu l'exige (voir `
 
 Le cadrage est surtout de la lecture : un agent secondaire, moins coûteux, peut le faire.
 
-**Fenêtre « Avant de commencer »**, projet existant seulement, avec seulement les questions utiles :
-- Sauvegarde pas encore faite : « Sauvegarder le projet avant de commencer ? » Choix : « Oui (recommandé) » (point de retour, copie complète à côté du dossier, branche de travail ; précise le nombre de fichiers non suivis qui ne seront pas copiés) ; « Non, j'ai déjà ma sauvegarde ».
-- Deux familles d'organisation ou plus : « Ton projet est déjà organisé (cite les familles). Que fait le kit ? » Choix : « Respecter l'existant (recommandé) » (il garde tout et ne propose que ce qui manque ou ce qui est cassé) ; « Audit seulement » (cadrage et audit, pas de mise en place) ; « Mise en place complète » (toujours sans rien supprimer). Moins de deux familles : mode COMPLET, sans question.
+**Fenêtre « Avant de commencer »**, avec seulement les questions utiles :
+- Toujours : « Quel est ton agent principal ? » (celui qui fera la mise en place ; un choix, ceux que tu détectes dans la config du projet en premier) et « Quels autres agents utilises-tu ? » (plusieurs choix, « Aucun » possible).
+- Projet existant, sauvegarde pas encore faite : « Sauvegarder le projet avant de commencer ? » Choix : « Oui (recommandé) » (point de retour, copie complète à côté du dossier, branche de travail ; précise le nombre de fichiers non suivis qui ne seront pas copiés) ; « Non, j'ai déjà ma sauvegarde ».
+- Projet existant, deux familles d'organisation ou plus : « Ton projet est déjà organisé (cite les familles). Que fait le kit ? » Choix : « Respecter l'existant (recommandé) » (il garde tout et ne propose que ce qui manque ou ce qui est cassé) ; « Audit seulement » (cadrage et audit, pas de mise en place) ; « Mise en place complète » (toujours sans rien supprimer). Moins de deux familles : mode COMPLET, sans question. Projet neuf : mode COMPLET.
 
 Après la fenêtre :
 - « Oui » : `git tag -a pre-playbook -m "Etat avant playbook"` (sauf si le tag existe), `git bundle create ../<nom du dossier du projet>-pre-playbook.bundle --all` (seule sortie du dossier, autorisée par ce choix et pour ce chemin seulement), puis `git switch -c <branche de travail>` (ou `git switch` si elle existe). Vérifie : tag, branche courante, `git bundle verify`. Un échec : arrêt, dis-le-moi.
 - « Non » : seulement la branche de travail, si tu es sur la branche par défaut.
-- Retiens le mode : le cadrage l'écrit en tête de `_playbook/local/AUDIT.md` (ligne `Mode : RESPECT`, `AUDIT SEUL` ou `COMPLET`).
+- Écris `_playbook/local/SESSION.md`, en UTF-8 : `Mode : RESPECT`, `AUDIT SEUL` ou `COMPLET` ; `Agent principal : <nom>` ; `Autres agents : <noms ou aucun>`.
 
-Puis lis `prompts/01-cadrage.md` et exécute-le tel quel. À la fin du cadrage, arrête-toi.
+Puis lis `prompts/01-cadrage.md` et exécute-le tel quel.
+
+**Fenêtre « Cadrage terminé »**, dès que `CADRAGE.md` est écrit. En contexte, trois lignes au plus : ce qui est fait, où, ce qui n'est pas commité. Tu ne proposes pas de faire la mise en place toi-même. Mode AUDIT SEUL : pas de question, la session s'arrête là. Sinon, une question :
+- « GO : lancer la mise en place avec <agent principal> dans un nouveau terminal (recommandé) » ;
+- « Plus tard » : donne la commande à copier, en une ligne.
+
+Sur GO, ouvre un nouveau terminal dans le dossier du projet, qui lance l'agent principal avec le prompt `Lis _playbook/START.md et suis-le.` :
+- Claude Code : `claude "Lis _playbook/START.md et suis-le."` (session interactive avec prompt initial).
+- Autre agent : vérifie dans sa documentation comment lui passer un prompt au démarrage. Introuvable : « Plus tard ».
+- Windows : nouvelle fenêtre PowerShell, par exemple `Start-Process powershell -WorkingDirectory <dossier du projet> -ArgumentList "-NoExit -Command claude 'Lis _playbook/START.md et suis-le.'"` (depuis un autre shell, passe par `powershell.exe`). macOS : `osascript -e 'tell application "Terminal" to do script "cd <dossier du projet> && claude \"Lis _playbook/START.md et suis-le.\""'`. Linux : « Plus tard ».
+- Le lancement échoue ou tes permissions l'interdisent : donne la commande à copier. Puis arrête la session.
 
 ## Session de mise en place (`CADRAGE.md` présent)
 
-**Fenêtre « Agents »** : « Quel est ton agent principal ? » (un choix, ceux que tu détectes dans la config du projet en premier) et « Quels autres agents utilises-tu ? » (plusieurs choix). Si tu n'es pas l'agent principal : arrêt, dis-moi de lancer cette session avec lui.
-
-Le mode se relit en tête de `_playbook/local/AUDIT.md`, sans redemander. Absent sur un projet existant : ajoute la question du mode à la fenêtre « Agents ».
+Relis `_playbook/local/SESSION.md` (mode, agent principal, autres agents), sans redemander. Si tu n'es pas l'agent principal : arrêt, une phrase, et la commande pour le lancer. Fichier absent (cadrage fait avec un kit plus ancien) : reprends le mode de la ligne `Mode :` en tête de `_playbook/local/AUDIT.md` s'il y en a une, sans redemander. Puis fenêtre « Agents » avec seulement ce qui manque : agent principal, autres agents, et le mode s'il n'a pas été trouvé (projet existant). Écris ensuite `SESSION.md`.
 
 Puis lis `prompts/02-mise-en-place.md` et exécute-le tel quel.
 
@@ -63,7 +72,7 @@ Puis lis `prompts/02-mise-en-place.md` et exécute-le tel quel.
 
 - Jamais le cadrage et la mise en place dans la même session sans mon accord.
 - Aucun push, aucune réécriture d'historique, aucune clé dans un fichier ou dans la conversation.
-- Fin de session : compte rendu court. Ce que tu as fait automatiquement (une ligne par point), ce qui me reste à faire, ce qui n'est pas testé.
+- Fin de session : compte rendu de six lignes au plus, dans la fenêtre de fin quand il y en a une. Ce que tu as fait automatiquement, ce qui me reste à faire, ce qui n'est pas testé.
 
 ## Contenu du kit
 

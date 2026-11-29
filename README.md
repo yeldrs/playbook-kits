@@ -17,14 +17,14 @@ Règle dure : tu ne sors pas de ce dossier, sauf si je te le demande pour un che
 Tout ce qui est technique est automatique : téléchargement au dernier tag (jamais `main`), exclusion de git, détection d'une installation déjà faite, branche de travail, sauvegarde. Tu ne vois que des fenêtres de choix (l'outil de question de ton agent, sinon une liste numérotée).
 
 **Session 1, cadrage** (un agent secondaire, moins coûteux, suffit) :
-1. « Avant de commencer » (projet existant) : sauvegarder le projet, et que faire de ton organisation actuelle si elle existe (respecter, audit seulement, mise en place complète).
+1. « Avant de commencer » : ton agent principal et les autres ; pour un projet existant, sauvegarder le projet, et que faire de ton organisation actuelle si elle existe (respecter, audit seulement, mise en place complète).
 2. « Fiche et questions » : la fiche de l'existant à valider, et les questions qui bloquent le cadrage.
 3. « Cadrage » : valider et écrire `CADRAGE.md`. L'audit est gardé dans `_playbook/local/AUDIT.md`.
+4. « Cadrage terminé » : GO, et l'agent ouvre un nouveau terminal avec ton agent principal, déjà lancé sur la mise en place. Ou « Plus tard », avec la commande à copier.
 
-**Session 2, mise en place** (ton agent principal, nouvelle session) :
-1. « Agents » : ton agent principal et les autres.
-2. « Plan de mise en place » : le plan à valider, et les points à trancher.
-3. « Fin de la mise en place » : les actions qui te reviennent (avec la commande exacte), et garder ou supprimer le kit.
+**Session 2, mise en place** (ton agent principal) :
+1. « Plan de mise en place » : le plan à valider, et les points à trancher.
+2. « Fin de la mise en place » : les actions qui te reviennent (avec la commande exacte), et garder ou supprimer le kit.
 
 Ensuite : `git diff pre-playbook --stat`, lint, build et `node tools/backlog-check.js`, puis tu fusionnes toi-même et tu supprimes `_playbook/`.
 
