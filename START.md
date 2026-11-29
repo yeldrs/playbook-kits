@@ -39,6 +39,18 @@ Tu n'as besoin ni de Notion ni du réseau, sauf si un kit retenu l'exige (voir `
    - `git tag -l pre-playbook` : vide, STOP, dis-moi de sécuriser d'abord (tag `pre-playbook`, bundle, branche dédiée, voir le README du kit).
    - `git branch --show-current` : `main`, `master`, la branche par défaut du dépôt (`git symbolic-ref --short refs/remotes/origin/HEAD` donne `origin/<nom>` : compare avec `<nom>` ; sans remote, la commande échoue, ignore ce point) ou un HEAD détaché (sortie vide), STOP, dis-moi de passer sur une branche dédiée (`playbook/rattachement`).
    - Tu ne crées ni tag ni branche toi-même. Le bundle est hors du dossier : tu ne le vérifies pas, rappelle-le-moi seulement.
+   - ENVIRONNEMENT DÉJÀ STRUCTURÉ, en lecture seule. Relève ce qui existe dans chacune de ces familles, avec le chemin :
+     · instructions d'agents : `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.github/copilot-instructions.md` ;
+     · config d'agents : `.claude/` (settings, skills, commands, agents), `.opencode/`, `opencode.json` ;
+     · multi-agents : plus d'une ligne dans `git worktree list`, dossiers `.worktrees/`, branches `agent/*` ou `task/*` ;
+     · suivi : `docs/BACKLOG.md`, fichiers `BACKLOG*`, `TODO*`, `ROADMAP*`, `docs/tasks/` ;
+     · hooks : `git config core.hooksPath`, fichiers sans `.sample` dans `.git/hooks/`, `.husky/`, `.pre-commit-config.yaml` ;
+     · CI : `.github/workflows/`.
+     Deux familles ou plus : STOP. Montre-moi cet inventaire et dis-moi que l'environnement est déjà structuré, par moi ou par d'autres agents. Propose trois modes et attends mon choix :
+     a. RESPECT (recommandé) : le kit s'adapte à l'existant. Tout ce qui existe est gardé par défaut, la mise en place ne propose que ce qui manque ou ce qui est cassé (avec la preuve), ne renomme ni ne déplace aucune structure existante, et ne remplace un suivi existant que si je le demande ;
+     b. AUDIT SEUL : cadrage et audit, pas de mise en place ;
+     c. COMPLET : mise en place normale, toujours non destructive.
+     Le cadrage note le mode choisi en tête de `_playbook/local/AUDIT.md` quand il l'écrit (ligne `Mode : RESPECT`, `AUDIT SEUL` ou `COMPLET`). Si ce fichier porte déjà une ligne `Mode :` (session de mise en place), ne refais pas l'inventaire et ne redemande pas : rappelle-moi le mode en une ligne et continue.
    Dossier vide ou fichiers de contexte seuls : passe à l'étape 2.
 2. Regarde si `CADRAGE.md` existe à la racine du projet (hors `_playbook/`).
    - Absent : lis `prompts/01-cadrage.md` et exécute-le tel quel. La matière est ce que je te donne dans le chat. À la fin du cadrage, arrête-toi. Le cadrage est surtout de la lecture : un agent secondaire, moins coûteux, peut le faire.
