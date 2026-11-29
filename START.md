@@ -26,17 +26,25 @@ Tu n'as besoin ni de Notion ni du réseau, sauf si un kit retenu l'exige (voir `
 
 ## Quoi faire
 
-0. Projet existant : vérifie la sauvegarde avant toute autre lecture. Le dossier contient déjà un projet s'il a autre chose que `_playbook/` et des fichiers de contexte (même critère que l'aiguillage du cadrage). Dans ce cas, en lecture seule :
+0. Déjà fait ? Avant tout, en lecture seule, cherche les traces d'une mise en place déjà faite avec ce kit :
+   - `docs/BACKLOG.md` contient la ligne `Kit : backlog-sync` ;
+   - `git ls-files` liste l'un de ces outils du kit : `tools/backlog-check.js`, `tools/notion-ref.js`, `tools/audit-attribution.js`.
+   Une seule trace suffit : STOP. Dis-moi ce que tu as trouvé (fichier, ligne) et ne lance ni le cadrage ni la mise en place. Propose-moi trois choix et attends ma réponse :
+   a. ne rien faire ;
+   b. comparer le dépôt à cette version du kit, en lecture seule, et me rendre les écarts dans le chat ;
+   c. reprendre une étape précise que je te nomme (par exemple une mise en place interrompue), avec les arrêts habituels.
+   Aucune trace : passe à l'étape 1.
+1. Projet existant : vérifie la sauvegarde avant toute autre lecture. Le dossier contient déjà un projet s'il a autre chose que `_playbook/` et des fichiers de contexte (même critère que l'aiguillage du cadrage). Dans ce cas, en lecture seule :
    - `git rev-parse --is-inside-work-tree` : pas de dépôt git, STOP, demande-moi de confirmer que tu travailles dans une copie du dossier.
    - `git tag -l pre-playbook` : vide, STOP, dis-moi de sécuriser d'abord (tag `pre-playbook`, bundle, branche dédiée, voir le README du kit).
    - `git branch --show-current` : `main`, `master`, la branche par défaut du dépôt (`git symbolic-ref --short refs/remotes/origin/HEAD` donne `origin/<nom>` : compare avec `<nom>` ; sans remote, la commande échoue, ignore ce point) ou un HEAD détaché (sortie vide), STOP, dis-moi de passer sur une branche dédiée (`playbook/rattachement`).
    - Tu ne crées ni tag ni branche toi-même. Le bundle est hors du dossier : tu ne le vérifies pas, rappelle-le-moi seulement.
-   Dossier vide ou fichiers de contexte seuls : passe à l'étape 1.
-1. Regarde si `CADRAGE.md` existe à la racine du projet (hors `_playbook/`).
+   Dossier vide ou fichiers de contexte seuls : passe à l'étape 2.
+2. Regarde si `CADRAGE.md` existe à la racine du projet (hors `_playbook/`).
    - Absent : lis `prompts/01-cadrage.md` et exécute-le tel quel. La matière est ce que je te donne dans le chat. À la fin du cadrage, arrête-toi. Le cadrage est surtout de la lecture : un agent secondaire, moins coûteux, peut le faire.
    - Présent : lis `prompts/02-mise-en-place.md` et exécute-le tel quel. Demande-moi d'abord la liste des agents IA que j'utilise et lequel est l'agent principal. La mise en place ne se fait que par l'agent principal : si tu n'es pas lui, STOP, dis-le-moi.
-2. Ne fais jamais les deux dans la même session sans mon accord. Entre les deux, je peux vider la session.
-3. Les arrêts (STOP) de chaque prompt sont obligatoires. Aucun push, aucune réécriture d'historique, aucune clé dans un fichier ou dans la conversation.
+3. Ne fais jamais les deux dans la même session sans mon accord. Entre les deux, je peux vider la session.
+4. Les arrêts (STOP) de chaque prompt sont obligatoires. Aucun push, aucune réécriture d'historique, aucune clé dans un fichier ou dans la conversation.
 
 ## Contenu du kit
 
