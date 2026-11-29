@@ -35,7 +35,17 @@ MODE : lis la ligne `Mode :` de `_playbook/local/SESSION.md` (START.md ; un cadr
    - skills : seulement pour une procédure déjà répétée, avec un déclencheur précis ; un skill existant mal décrit est amélioré avant d'en créer un autre ;
    - le point d'entrée que chaque agent lit réellement (étape 2) ;
    - évolutions prévisibles : une ligne chacune (« quand X arrive, ajouter Y »).
-   Budget de contexte cible, chiffré (contexte permanent avant et après, en octets et en estimation de tokens), avec la méthode de mesure. Les gains annoncés sont des estimations : dis comment tu les vérifies.
+   BILAN AVANT / APRÈS : un tableau comparatif, à la fin du plan, qui dit si le plan vaut le coup et sur quels aspects. Colonnes : aspect | indicateur | avant | après visé | écart | statut | méthode.
+   - « avant » est mesuré maintenant, sur le dépôt réel : la commande ou le fichier qui donne le chiffre va dans « méthode ». Pas mesurable sans effet de bord : « non mesuré ».
+   - « après visé » est une estimation, marquée « est. », avec son calcul (par exemple : taille du fichier prévu, sortie d'une commande testée dans un dépôt jetable). Statut : « mesuré » ou « estimé ».
+   - Lignes, chacune seulement si elle s'applique au projet :
+     · Coût en tokens : contexte permanent par agent (octets, lignes, tokens = octets divisés par 4) ; lecture au démarrage d'une session ; octets lus pour répondre à « quoi faire ensuite ? » ;
+     · Lisibilité : nombre de fichiers d'instructions, contenu dupliqué (lignes), renvois cassés, documents périmés ;
+     · Skills : nombre, longueur des descriptions, chevauchements ;
+     · Fiabilité : règles tenues par un mécanisme (hook, permission, script) contre règles seulement écrites ; tests (nombre, résultat) ; avertissements de lint ;
+     · Multi-agents : agents qui écrivent dans le même suivi, risque de collision d'identifiants, traçabilité du « qui a fait quoi » ;
+     · Coût du changement : fichiers ajoutés, modifiés, déplacés, et ce que je dois faire à la main.
+   - Sous le tableau, une ligne de verdict par aspect : gain, neutre ou perte, en une phrase. Un aspect en perte est dit clairement, avec sa raison. La fenêtre « Plan de mise en place » reprend ces verdicts en une ligne chacun.
    KITS : lis `_playbook/KITS.md`. Pour chaque kit, compare son « Quand l'utiliser » à CADRAGE.md. Propose ceux qui s'appliquent, kit tel quel par défaut. Tout écart est justifié et listé. Un kit qui ne s'applique pas n'est pas proposé (le backlog est déjà traité ci-dessus).
 
 4. PROJET EXISTANT (règles non destructives) : n'écrase aucune architecture, aucun skill, aucun script, aucun hook existant. Fusionne (settings.json, hooks, core.hooksPath chaîné), déplace avec git mv, ne supprime rien sans mon accord par élément. Si ce qui existe est vide ou mauvais, améliore. Mesure avant et après (taille du contexte, tests). Régression : annule ton changement et dis-le moi. Projet neuf : construis le minimum utile, rien de plus.
@@ -46,6 +56,6 @@ MODE : lis la ligne `Mode :` de `_playbook/local/SESSION.md` (START.md ; un cadr
 
 7. KITS RETENUS : suis la procédure de chaque kit dans `_playbook/KITS.md`, étape par étape (backlog : `backlog-sync/v3`). Les fichiers d'un kit s'installent tels quels (SHA-256 vérifiés). Les actions réservées à moi (`core.hooksPath`, intégrations, tokens) ne t'arrêtent pas : tu les gardes pour la fenêtre de fin, et tu continues tout ce qui n'en dépend pas. Messages de commit : portées neutres (jamais le nom d'un outil, même entre parenthèses).
 
-8. CONTRÔLE : relis ce que tu as créé. Retire tout ce qui n'a pas de source. Refais les mesures de l'étape 1 et compare-les au budget cible.
+8. CONTRÔLE : relis ce que tu as créé. Retire tout ce qui n'a pas de source. Remesure chaque ligne du BILAN avec la même méthode, et remplace « après visé » par « après mesuré ». Un écart de plus de 20 % entre le visé et le mesuré est expliqué. Un aspect qui finit en perte est signalé, avec ce qui permettrait de le corriger.
 
-RENDU : arborescence finale, mesures avant et après (octets, estimation de tokens, lignes, nombre de skills), kits installés avec leurs écarts, ce qui est volontairement laissé de côté, ce qui n'est pas testé. Termine par la fenêtre « Fin de la mise en place » : en contexte, les actions qui me reviennent, chacune avec sa commande exacte pour mon shell (par exemple `git config core.hooksPath .githooks`) ; question « Le kit `_playbook/` » : « Le garder jusqu'à ma fusion (recommandé) » ou « Le supprimer maintenant ». Tu ne le supprimes que sur ce choix. Gardé : rappelle la commande de suppression pour mon shell (PowerShell `Remove-Item -Recurse -Force _playbook`, cmd `rmdir /s /q _playbook`, bash `rm -rf _playbook`).
+RENDU : le tableau BILAN final (avant mesuré, après mesuré, écart, verdict par aspect), arborescence finale, kits installés avec leurs écarts, ce qui est volontairement laissé de côté, ce qui n'est pas testé. Termine par la fenêtre « Fin de la mise en place » : en contexte, les actions qui me reviennent, chacune avec sa commande exacte pour mon shell (par exemple `git config core.hooksPath .githooks`) ; question « Le kit `_playbook/` » : « Le garder jusqu'à ma fusion (recommandé) » ou « Le supprimer maintenant ». Tu ne le supprimes que sur ce choix. Gardé : rappelle la commande de suppression pour mon shell (PowerShell `Remove-Item -Recurse -Force _playbook`, cmd `rmdir /s /q _playbook`, bash `rm -rf _playbook`).
