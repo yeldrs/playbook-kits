@@ -21,11 +21,14 @@ LÉGENDE : [V] vérifié sur place (fichier, historique, mesure), [D] affirmé p
    e. SCALABILITÉ : ce qui casse si le projet double de taille.
    f. MESURE DE DÉPART : les tailles ci-dessus, et les tests (nombre et résultat seulement si les lancer est sans effet de bord ; sinon « non mesuré »).
    g. RÈGLES EXISTANTES : pour chaque règle ou processus écrit (suivi, commits, revue, etc.) : verdict (garder, améliorer, remplacer), un point positif et un point négatif, chacun avec sa preuve. Si plusieurs agents écrivent dans le même suivi : risque de collision d'identifiants et perte du « qui a fait quoi ».
-RENDU DE LA PHASE 1 : la fiche dans le chat (points 1 à 6, l'audit technique du point 7 seulement résumé en 5 lignes), constats seulement, avec ce que tu as lu en entier, échantillonné ou pas lu. Termine par les questions qui bloquent le cadrage, 3 au plus. Elles comptent dans les 5 de la phase 2. Puis arrête-toi et attends ma validation de la fiche.
+RENDU DE LA PHASE 1 : pas de fiche déroulée dans le chat. Fenêtre « Fiche et questions » (voir START.md, « Comment tu me parles ») :
+- question 1, la fiche : son résumé en 5 lignes (nature, outils réels, état, règles dures, écarts majeurs), puis « Valider (recommandé) », « Voir la fiche complète » (tu l'affiches dans le chat et tu reposes la question), « Corriger » (je précise) ;
+- questions 2 à 4 : celles qui bloquent le cadrage, 3 au plus, chacune avec 2 à 4 réponses probables tirées de l'existant. Elles comptent dans les 5 de la phase 2.
+Ne passe à la phase 2 qu'avec la fiche validée.
 
 PHASE 2, toujours.
 1. TRI : liste ce que tu as reçu (nature, utilité), fiche validée comprise. Dis si le contexte est riche et structuré, ou pauvre et éparpillé.
-2. MATIÈRE PAUVRE : pose les questions une à la fois, 5 au total pour toute la session, seulement celles qui changent le cadrage. Couvre ce qui manque : idée en une phrase, public et ton, plateforme et orientation, langues, règles métier ou parcours, contraintes, finalité du produit, ce qui est exclu pour l'instant. Dès que tu as de quoi rédiger, ou après ma cinquième réponse, arrête de questionner et rédige.
+2. MATIÈRE PAUVRE : pose les questions dans une fenêtre (4 au plus par fenêtre), 5 au total pour toute la session en comptant celles de la fenêtre « Fiche et questions », seulement celles qui changent le cadrage. Chaque question propose 2 à 4 réponses probables ; je peux toujours répondre autre chose. Couvre ce qui manque : idée en une phrase, public et ton, plateforme et orientation, langues, règles métier ou parcours, contraintes, finalité du produit, ce qui est exclu pour l'instant. Dès que tu as de quoi rédiger, ou après ma cinquième réponse, arrête de questionner et rédige.
 3. MATIÈRE RICHE : rédige à partir de l'existant. Chaque règle porte sa source. Rien n'est marqué [OK] sans source. L'existant dit ce qui est, pas ce que je veux : ne déduis pas mes intentions de l'état actuel.
 4. DOCUMENT, dans cet ordre :
    a. FICHE DE TRI en tête : nature du produit, plateformes, langues, nombre d'écrans (un seul, quelques-uns, beaucoup), finalité à terme, contraintes dures, hors périmètre actuel. Des faits, en mots simples, sans vocabulaire de méthode.
@@ -36,7 +39,7 @@ PHASE 2, toujours.
    f. Glossaire. Cas limites. Liste d'écrans initiale. Hors périmètre actuel : ce que je choisis de ne pas faire dans la version en cours, même si c'est une bonne idée.
    g. Intentions de design, dans une section séparée des règles du produit.
 5. INFORMATION MANQUANTE : marque [À CONFIRMER], ne pose pas de question de plus. Si deux documents se contredisent, signale-le sans trancher. Liste tous les [À CONFIRMER] en fin de document.
-RENDU : le document dans le chat. Quand il est rendu, écris « cadrage prêt » et attends. Aucune autre question.
+RENDU : le document dans le chat, puis fenêtre « Cadrage » : « Valider et écrire (recommandé) » ou « Corriger » (je précise). Aucune autre question.
 ÉCRITURE : aucune écriture avant mon accord sur le contenu. Après, écris-le dans CADRAGE.md à la racine du dossier. Si CADRAGE.md existe déjà, demande avant de le remplacer.
-Projet existant seulement, après le même accord : écris aussi la fiche complète de la PHASE 1 (points 1 à 7, sans contenu de secret) dans `_playbook/local/AUDIT.md`, en UTF-8. En tête : le commit (`git rev-parse HEAD`, ou « pas de git »), la date, l'outil et le modèle qui l'ont produite. Ce fichier est ignoré par git avec `_playbook/` : la mise en place le réutilise au lieu de refaire l'audit.
+Projet existant seulement, après le même accord : écris aussi la fiche complète de la PHASE 1 (points 1 à 7, sans contenu de secret) dans `_playbook/local/AUDIT.md`, en UTF-8. En tête : le commit (`git rev-parse HEAD`, ou « pas de git »), la date, l'outil et le modèle qui l'ont produite, et la ligne `Mode :` choisie au démarrage (voir START.md). Ce fichier est ignoré par git avec `_playbook/` : la mise en place le réutilise au lieu de refaire l'audit.
 Ne crée ni ne modifie rien d'autre.

@@ -4,22 +4,31 @@ Kit de lancement pour un agent de code : cadrer un projet (neuf ou existant), pu
 
 ## Utiliser
 
-1. **Projet existant : rien à préparer.** L'agent sécurise le dépôt lui-même sur ton seul « ok » : tag `pre-playbook`, bundle à côté du dossier du projet, branche dédiée (`playbook/rattachement`, ou le format de branche imposé par les instructions du projet). Il s'arrête seulement si des fichiers suivis sont modifiés. Les fichiers non suivis ne sont pas dans le bundle : il te les liste.
-   Pas de git : copie le dossier entier et travaille dans la copie.
-2. **Lancer l'agent** à la racine du projet (pas dans un sous-dossier) et coller ce prompt. Il est le même pour chaque projet et chaque version du kit :
-   ```
-   Règle dure : tu ne sors pas de ce dossier, sauf si je te le demande pour un chemin précis et que tu me demandes confirmation.
-   1. Trouve le dernier tag du kit : git ls-remote --tags https://github.com/yeldrs/playbook-kits "launch-v*". Prends le numéro le plus élevé (launch-v10 passe après launch-v9). Dis-moi lequel.
-   2. Si _playbook/ n'existe pas : git clone --depth 1 --branch <ce tag> https://github.com/yeldrs/playbook-kits _playbook. Rien d'autre.
-   3. Si _playbook/ existe : sa version est git -C _playbook describe --tags --exact-match, seulement si _playbook/.git existe (sinon « inconnue »). Même tag : passe à 4. Plus ancien, et _playbook/.git existe : mets-le à jour sans attendre (git -C _playbook fetch --depth 1 origin tag <ce tag>, puis git -C _playbook checkout <ce tag>), tu ne supprimes rien, et dis-le-moi. Version inconnue : dis-le-moi et attends.
-   4. Lis _playbook/START.md et suis-le.
-   ```
-   Le kit est téléchargé au dernier tag, jamais depuis `main`. L'agent l'exclut de git lui-même et vérifie qu'il ne refait pas une mise en place déjà faite.
-3. **Session 2** : dans une nouvelle session de l'agent principal, colle le même prompt. `_playbook/` existe déjà : il passe directement à `START.md`, qui lance la mise en place.
-4. **Sans prompt de lancement** (alternative) : `git clone --depth 1 --branch <dernier tag> https://github.com/yeldrs/playbook-kits _playbook` à la racine du projet, ou le zip du tag (`https://github.com/yeldrs/playbook-kits/archive/refs/tags/<tag>.zip`) extrait et renommé en `_playbook/`. Puis dire à l'agent : « Lis `_playbook/START.md` et suis-le. »
-5. **Dérouler** : cadrage (l'agent écrit `CADRAGE.md` après ton accord, et sauvegarde son audit dans `_playbook/local/AUDIT.md` pour un projet existant ; un agent secondaire, moins coûteux, peut s'en charger), puis, dans une nouvelle session de l'agent principal, la même phrase lance la mise en place, qui réutilise l'audit après un sondage. Il audite l'existant, te propose un tableau d'architecture (backlog en premier) et attend ton accord. Après accord, il construit en passes enchaînées sans autre prompt, puis s'arrête. Tes seules actions : répondre au tableau, lancer `git config core.hooksPath .githooks`, relire le diff.
-6. **Contrôler** avant d'intégrer : `git diff pre-playbook --stat`, puis lint, build et `node tools/backlog-check.js`. Chaque suppression ou déplacement doit avoir ton accord. Tu fusionnes toi-même.
-7. **Nettoyer** : après ton contrôle et ta fusion, supprime `_playbook/` (l'agent te le rappelle avec la commande de ton shell). Garde-le seulement si tu prévois d'installer plus tard un kit optionnel.
+Deux sessions, le même prompt, collé dans l'agent ouvert à la racine du projet (pas dans un sous-dossier) :
+
+```
+Règle dure : tu ne sors pas de ce dossier, sauf si je te le demande pour un chemin précis et que tu me demandes confirmation.
+1. Trouve le dernier tag du kit : git ls-remote --tags https://github.com/yeldrs/playbook-kits "launch-v*". Prends le numéro le plus élevé (launch-v10 passe après launch-v9). Dis-moi lequel.
+2. Si _playbook/ n'existe pas : git clone --depth 1 --branch <ce tag> https://github.com/yeldrs/playbook-kits _playbook. Rien d'autre.
+3. Si _playbook/ existe : sa version est git -C _playbook describe --tags --exact-match, seulement si _playbook/.git existe (sinon « inconnue »). Même tag : passe à 4. Plus ancien, et _playbook/.git existe : mets-le à jour sans attendre (git -C _playbook fetch --depth 1 origin tag <ce tag>, puis git -C _playbook checkout <ce tag>), tu ne supprimes rien, et dis-le-moi. Version inconnue : dis-le-moi et attends.
+4. Lis _playbook/START.md et suis-le.
+```
+
+Tout ce qui est technique est automatique : téléchargement au dernier tag (jamais `main`), exclusion de git, détection d'une installation déjà faite, branche de travail, sauvegarde. Tu ne vois que des fenêtres de choix (l'outil de question de ton agent, sinon une liste numérotée).
+
+**Session 1, cadrage** (un agent secondaire, moins coûteux, suffit) :
+1. « Avant de commencer » (projet existant) : sauvegarder le projet, et que faire de ton organisation actuelle si elle existe (respecter, audit seulement, mise en place complète).
+2. « Fiche et questions » : la fiche de l'existant à valider, et les questions qui bloquent le cadrage.
+3. « Cadrage » : valider et écrire `CADRAGE.md`. L'audit est gardé dans `_playbook/local/AUDIT.md`.
+
+**Session 2, mise en place** (ton agent principal, nouvelle session) :
+1. « Agents » : ton agent principal et les autres.
+2. « Plan de mise en place » : le plan à valider, et les points à trancher.
+3. « Fin de la mise en place » : les actions qui te reviennent (avec la commande exacte), et garder ou supprimer le kit.
+
+Ensuite : `git diff pre-playbook --stat`, lint, build et `node tools/backlog-check.js`, puis tu fusionnes toi-même et tu supprimes `_playbook/`.
+
+**Sans prompt de lancement** (alternative) : `git clone --depth 1 --branch <dernier tag> https://github.com/yeldrs/playbook-kits _playbook` à la racine du projet, ou le zip du tag (`https://github.com/yeldrs/playbook-kits/archive/refs/tags/<tag>.zip`) extrait et renommé en `_playbook/`, puis « Lis `_playbook/START.md` et suis-le. » Pas de git : copie le dossier entier et travaille dans la copie.
 
 ## Si le projet a déjà des instructions d'agent
 
