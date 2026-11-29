@@ -14,12 +14,12 @@ Kit de lancement pour un agent de code : cadrer un projet (neuf ou existant), pu
    `START.md` vérifie le tag et la branche, et s'arrête s'il en manque un.
 2. **Télécharger le kit** dans un sous-dossier du projet (cmd, PowerShell ou bash) :
    ```
-   git clone --depth 1 --branch launch-v4 https://github.com/yeldrs/playbook-kits _playbook
+   git clone --depth 1 --branch launch-v5 https://github.com/yeldrs/playbook-kits _playbook
    ```
 3. **Faire ignorer le dossier par git** : l'agent s'en charge au démarrage (exclusion locale dans `.git/info/exclude`, rien n'est versionné) et le vérifie. Rien à faire de ton côté.
 4. **Ouvrir l'agent** dans le dossier du projet et lui dire :
    > Lis `_playbook/START.md` et suis-le.
-5. **Dérouler** : cadrage (l'agent écrit `CADRAGE.md` après ton accord), puis, dans une nouvelle session, la même phrase lance la mise en place. Il audite l'existant, te propose un tableau d'architecture (backlog en premier) et attend ton accord. Après accord, il construit en passes enchaînées sans autre prompt, puis s'arrête. Tes seules actions : répondre au tableau, lancer `git config core.hooksPath .githooks`, relire le diff.
+5. **Dérouler** : cadrage (l'agent écrit `CADRAGE.md` après ton accord, et sauvegarde son audit dans `_playbook/local/AUDIT.md` pour un projet existant ; un agent secondaire, moins coûteux, peut s'en charger), puis, dans une nouvelle session de l'agent principal, la même phrase lance la mise en place, qui réutilise l'audit après un sondage. Il audite l'existant, te propose un tableau d'architecture (backlog en premier) et attend ton accord. Après accord, il construit en passes enchaînées sans autre prompt, puis s'arrête. Tes seules actions : répondre au tableau, lancer `git config core.hooksPath .githooks`, relire le diff.
 6. **Contrôler** avant d'intégrer : `git diff pre-playbook --stat`, puis lint, build et `node tools/backlog-check.js`. Chaque suppression ou déplacement doit avoir ton accord. Tu fusionnes toi-même.
 7. **Nettoyer** : après ton contrôle et ta fusion, supprime `_playbook/` (l'agent te le rappelle avec la commande de ton shell). Garde-le seulement si tu prévois d'installer plus tard un kit optionnel.
 
