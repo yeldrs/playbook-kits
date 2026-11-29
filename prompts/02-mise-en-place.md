@@ -5,7 +5,13 @@ AGENTS IA UTILISÉS : [LISTE]. Si je ne te l'ai pas donnée, demande-la-moi avan
 
 0. LECTURE : lis CADRAGE.md à la racine (fiche de tri, état de l'existant, règles, évolutions, hors périmètre). Absent : STOP, dis-moi de lancer d'abord le cadrage (`_playbook/START.md`). Ne crée rien.
 
-1. AUDIT DE L'EXISTANT (lecture seule). Tu ne déplaces, ne renommes, ne supprimes rien. Ne lis jamais les fichiers de secrets : signale seulement leur existence. Chaque constat porte sa preuve (fichier, ligne, mesure) ou « non mesuré ».
+1. AUDIT DE L'EXISTANT (lecture seule). Tu ne déplaces, ne renommes, ne supprimes rien.
+   RÉUTILISATION : si `_playbook/local/AUDIT.md` existe, lis-le d'abord. Il est réutilisable si le commit noté en tête est le commit actuel, ou si `git diff --name-only <commit noté> HEAD` et `git status --porcelain` ne montrent que `CADRAGE.md`. Dans ce cas :
+   - ne refais pas les points qu'il couvre (CARTE, fichiers d'instructions, GASPILLAGE, SKILLS, SCALABILITÉ, MESURE DE DÉPART, RÈGLES EXISTANTES) ;
+   - SONDAGE : revérifie toi-même 3 constats pris dans des points différents, dont au moins une mesure. Un seul faux : l'audit n'est pas fiable, refais l'audit complet et dis-le-moi ;
+   - complète seulement ce qu'il ne couvre pas : CONTEXTE CHARGÉ par agent (b, avec la liste des agents), COHÉRENCE AVEC LE CADRAGE (f) ;
+   - dans le rendu : « audit réutilisé (commit, outil), sondage : 3 constats, résultat ».
+   Sinon (fichier absent, commit différent, autre fichier modifié) : audit complet ci-dessous. Ne lis jamais les fichiers de secrets : signale seulement leur existence. Chaque constat porte sa preuve (fichier, ligne, mesure) ou « non mesuré ».
    a. CARTE : code, documents, fichiers d'instructions, skills, hooks, scripts, tests, .git, remotes. Pour chacun : nature, utile ou non.
    b. CONTEXTE CHARGÉ : ce que chaque agent de la liste « AGENTS IA UTILISÉS » charge à chaque session (fichiers d'instructions racine et fichiers qu'ils importent, descriptions de skills). Mesure : octets et lignes de chaque fichier, total du contexte permanent, estimation en tokens (octets divisés par 4, marquée comme estimation).
    c. GASPILLAGE : contenu dupliqué entre fichiers, règles recopiées au lieu d'être pointées, listes ou catalogues qui existent déjà ailleurs, gros documents lus en entier qui pourraient être indexés, documents périmés, doublons, renvois cassés.

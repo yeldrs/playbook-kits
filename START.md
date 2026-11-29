@@ -2,7 +2,7 @@
 
 Règle dure : tu ne sors pas de ce dossier, sauf si je te le demande pour un chemin précis et que tu me demandes confirmation.
 
-Ce dossier `_playbook/` est un kit de lancement placé dans le projet. Tu le lis, tu ne le modifies pas, tu ne le commits jamais. Vérifie que git l'ignore (`git check-ignore _playbook`). S'il n'est pas ignoré, exclus-le toi-même, en local :
+Ce dossier `_playbook/` est un kit de lancement placé dans le projet. Tu le lis, tu ne le modifies pas, tu ne le commits jamais. Seule exception : `_playbook/local/`, où le cadrage écrit son audit. Vérifie que git l'ignore (`git check-ignore _playbook`). S'il n'est pas ignoré, exclus-le toi-même, en local :
 - Chemin du fichier : `git rev-parse --git-path info/exclude` (ne suppose pas `.git/info/exclude`, le dépôt peut être un worktree).
 - Ajoute la ligne `_playbook/` sur une ligne à part, en UTF-8, sans toucher aux autres lignes (si le fichier ne finit pas par un retour à la ligne, ajoute-le d'abord). Crée le fichier s'il n'existe pas.
 - Revérifie avec `git check-ignore _playbook`. Toujours pas ignoré : STOP, dis-le-moi.
@@ -33,8 +33,8 @@ Tu n'as besoin ni de Notion ni du réseau, sauf si un kit retenu l'exige (voir `
    - Tu ne crées ni tag ni branche toi-même. Le bundle est hors du dossier : tu ne le vérifies pas, rappelle-le-moi seulement.
    Dossier vide ou fichiers de contexte seuls : passe à l'étape 1.
 1. Regarde si `CADRAGE.md` existe à la racine du projet (hors `_playbook/`).
-   - Absent : lis `prompts/01-cadrage.md` et exécute-le tel quel. La matière est ce que je te donne dans le chat. À la fin du cadrage, arrête-toi.
-   - Présent : lis `prompts/02-mise-en-place.md` et exécute-le tel quel. Demande-moi d'abord la liste des agents IA que j'utilise.
+   - Absent : lis `prompts/01-cadrage.md` et exécute-le tel quel. La matière est ce que je te donne dans le chat. À la fin du cadrage, arrête-toi. Le cadrage est surtout de la lecture : un agent secondaire, moins coûteux, peut le faire.
+   - Présent : lis `prompts/02-mise-en-place.md` et exécute-le tel quel. Demande-moi d'abord la liste des agents IA que j'utilise et lequel est l'agent principal. La mise en place ne se fait que par l'agent principal : si tu n'es pas lui, STOP, dis-le-moi.
 2. Ne fais jamais les deux dans la même session sans mon accord. Entre les deux, je peux vider la session.
 3. Les arrêts (STOP) de chaque prompt sont obligatoires. Aucun push, aucune réécriture d'historique, aucune clé dans un fichier ou dans la conversation.
 

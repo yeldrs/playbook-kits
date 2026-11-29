@@ -1,6 +1,6 @@
 Règle dure : tu ne sors pas de ce dossier, sauf si je te le demande pour un chemin précis et que tu me demandes confirmation.
 OBJECTIF : produire le document de cadrage de ce projet. Il sert de source de vérité : ce qu'on construit, pour qui, sur quelle plateforme, avec quelles règles, ce qu'on choisit de ne pas faire pour l'instant. Avant tout visuel.
-PÉRIMÈTRE : un playbook de méthode peut être mentionné dans ce que je te donne ou dans les fichiers du projet. C'est un outil, pas une partie du projet. Ne l'inclus pas dans le document et ne pose aucune question sur lui, ses étapes ou sa structure. Le dossier `_playbook/` est ce kit : ne le lis pas pour le cadrage, ne le décris pas dans le document.
+PÉRIMÈTRE : un playbook de méthode peut être mentionné dans ce que je te donne ou dans les fichiers du projet. C'est un outil, pas une partie du projet. Ne l'inclus pas dans le document et ne pose aucune question sur lui, ses étapes ou sa structure. Le dossier `_playbook/` est ce kit : ne le lis pas pour le cadrage, ne le décris pas dans le document. Seule écriture permise dedans : `_playbook/local/AUDIT.md` (voir ÉCRITURE).
 MATIÈRE : tout ce que je te donne dans le chat (notes en vrac, brief, règles, documents joints, liens), OU RIEN. Tout format est accepté.
 AIGUILLAGE : regarde d'abord le dossier, en lecture seule (sans `_playbook/`). S'il est vide ou ne contient que des fichiers de contexte, saute la PHASE 1. S'il contient déjà un projet, commence par la PHASE 1.
 
@@ -13,7 +13,15 @@ LÉGENDE : [V] vérifié sur place (fichier, historique, mesure), [D] affirmé p
    TRAJECTOIRE : relève où le projet mentionne sa finalité ou ses évolutions prévues (roadmap, backlog, notes, README). Cite la source. Sans source : « non retrouvé ». Ne déduis rien.
 5. RÈGLES DURES : contraintes que le projet s'impose, avec leur source.
 6. ÉCARTS : documents qui se contredisent, citent des fichiers absents, états divergents, doublons.
-RENDU DE LA PHASE 1 : la fiche dans le chat, constats seulement, avec ce que tu as lu en entier, échantillonné ou pas lu. Termine par les questions qui bloquent le cadrage, 3 au plus. Elles comptent dans les 5 de la phase 2. Puis arrête-toi et attends ma validation de la fiche.
+7. AUDIT TECHNIQUE, pour que la mise en place ne refasse pas cette lecture (même légende, chaque constat avec sa preuve : fichier, ligne, mesure, ou « non mesuré ») :
+   a. CARTE : code, documents, fichiers d'instructions, skills, hooks, scripts, tests, .git, remotes. Pour chacun : nature, utile ou non.
+   b. FICHIERS D'INSTRUCTIONS : chaque fichier d'instructions racine (CLAUDE.md, AGENTS.md ou autre) et ce qu'il importe, descriptions de skills. Octets et lignes de chacun, total, estimation en tokens (octets divisés par 4, marquée comme estimation).
+   c. GASPILLAGE : contenu dupliqué, règles recopiées au lieu d'être pointées, catalogues qui existent ailleurs, gros documents lus en entier, documents périmés, renvois cassés.
+   d. SKILLS : longueur et clarté de la description, chevauchements, usage réel si une trace existe.
+   e. SCALABILITÉ : ce qui casse si le projet double de taille.
+   f. MESURE DE DÉPART : les tailles ci-dessus, et les tests (nombre et résultat seulement si les lancer est sans effet de bord ; sinon « non mesuré »).
+   g. RÈGLES EXISTANTES : pour chaque règle ou processus écrit (suivi, commits, revue, etc.) : verdict (garder, améliorer, remplacer), un point positif et un point négatif, chacun avec sa preuve. Si plusieurs agents écrivent dans le même suivi : risque de collision d'identifiants et perte du « qui a fait quoi ».
+RENDU DE LA PHASE 1 : la fiche dans le chat (points 1 à 6, l'audit technique du point 7 seulement résumé en 5 lignes), constats seulement, avec ce que tu as lu en entier, échantillonné ou pas lu. Termine par les questions qui bloquent le cadrage, 3 au plus. Elles comptent dans les 5 de la phase 2. Puis arrête-toi et attends ma validation de la fiche.
 
 PHASE 2, toujours.
 1. TRI : liste ce que tu as reçu (nature, utilité), fiche validée comprise. Dis si le contexte est riche et structuré, ou pauvre et éparpillé.
@@ -29,4 +37,6 @@ PHASE 2, toujours.
    g. Intentions de design, dans une section séparée des règles du produit.
 5. INFORMATION MANQUANTE : marque [À CONFIRMER], ne pose pas de question de plus. Si deux documents se contredisent, signale-le sans trancher. Liste tous les [À CONFIRMER] en fin de document.
 RENDU : le document dans le chat. Quand il est rendu, écris « cadrage prêt » et attends. Aucune autre question.
-ÉCRITURE : aucune écriture avant mon accord sur le contenu. Après, écris-le dans CADRAGE.md à la racine du dossier. Ne crée ni ne modifie rien d'autre. Si CADRAGE.md existe déjà, demande avant de le remplacer.
+ÉCRITURE : aucune écriture avant mon accord sur le contenu. Après, écris-le dans CADRAGE.md à la racine du dossier. Si CADRAGE.md existe déjà, demande avant de le remplacer.
+Projet existant seulement, après le même accord : écris aussi la fiche complète de la PHASE 1 (points 1 à 7, sans contenu de secret) dans `_playbook/local/AUDIT.md`, en UTF-8. En tête : le commit (`git rev-parse HEAD`, ou « pas de git »), la date, l'outil et le modèle qui l'ont produite. Ce fichier est ignoré par git avec `_playbook/` : la mise en place le réutilise au lieu de refaire l'audit.
+Ne crée ni ne modifie rien d'autre.
