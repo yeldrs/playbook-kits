@@ -2,7 +2,12 @@
 
 Règle dure : tu ne sors pas de ce dossier, sauf si je te le demande pour un chemin précis et que tu me demandes confirmation.
 
-Ce dossier `_playbook/` est un kit de lancement placé dans le projet. Tu le lis, tu ne le modifies pas, tu ne le commits jamais. Vérifie que git l'ignore (`git check-ignore _playbook`). S'il n'est pas ignoré : STOP, dis-le-moi, ne modifie pas la configuration git toi-même.
+Ce dossier `_playbook/` est un kit de lancement placé dans le projet. Tu le lis, tu ne le modifies pas, tu ne le commits jamais. Vérifie que git l'ignore (`git check-ignore _playbook`). S'il n'est pas ignoré, exclus-le toi-même, en local :
+- Chemin du fichier : `git rev-parse --git-path info/exclude` (ne suppose pas `.git/info/exclude`, le dépôt peut être un worktree).
+- Ajoute la ligne `_playbook/` sur une ligne à part, en UTF-8, sans toucher aux autres lignes (si le fichier ne finit pas par un retour à la ligne, ajoute-le d'abord). Crée le fichier s'il n'existe pas.
+- Revérifie avec `git check-ignore _playbook`. Toujours pas ignoré : STOP, dis-le-moi.
+- Tu ne modifies ni `.gitignore` ni aucun autre réglage git.
+- Pas de dépôt git : rien à exclure. Si un dépôt est créé plus tard pendant la session, fais cette exclusion juste après sa création.
 
 ## Priorité des instructions
 
