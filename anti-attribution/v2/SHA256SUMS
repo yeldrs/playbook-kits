@@ -1,0 +1,4 @@
+7fff3e959d0786d7a920e58c3b724a194aa3573729366f3b7c0b629fa7f90adb  ./README.md
+1bbde9074de31399ab6e9adacec846fc68a7b7916897186d18bc8210b4b62ac8  ./claude/settings.fragment.json
+6b8554701d07e6da02e3f6d0464b13cbb4430ce5c6a095513032f32b5fbfcf28  ./githooks/commit-msg
+32efa969305ac4298cbf484a6a3719c487ab00020439559e4e4b7f83e78009a5  ./tools/audit-attribution.js

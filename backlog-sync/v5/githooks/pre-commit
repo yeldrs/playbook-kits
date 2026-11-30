@@ -1,0 +1,18 @@
+#!/bin/sh
+# Contrôles avant commit : backlog (si le suivi est dans l'index) et skills générés (si le générateur existe).
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit : node introuvable, contrôles non exécutés." >&2
+  exit 1
+fi
+
+staged=$(git diff --cached --name-only --diff-filter=ACMRD)
+if echo "$staged" | grep -qE '^(docs/BACKLOG\.md$|docs/BACKLOG_ARCHIVE\.md$|docs/tasks/inbox/)'; then
+  node tools/backlog-check.js || exit 1
+fi
+
+if [ -f tools/agents-sync.js ]; then
+  node tools/agents-sync.js --check || exit 1
+fi
+exit 0

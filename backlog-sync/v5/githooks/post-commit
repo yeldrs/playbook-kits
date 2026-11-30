@@ -1,0 +1,8 @@
+#!/bin/sh
+# Synchronise le backlog vers Notion après chaque commit, seulement si l'option Notion est activée
+# ("notion": true dans tools/kit.config.json). Ne bloque jamais le commit.
+cd "$(git rev-parse --show-toplevel)" || exit 0
+[ -f tools/kit.config.json ] || exit 0
+node -e "process.exit(require('./tools/kit.config.json').notion ? 0 : 1)" 2>/dev/null || exit 0
+node tools/notion-ref.js backlog-sync --profile project --apply || echo "post-commit : la synchro Notion a échoué, relancer 'node tools/notion-ref.js backlog-sync --profile project --apply'" >&2
+exit 0
