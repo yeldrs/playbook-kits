@@ -51,7 +51,7 @@ Ton outil charge au démarrage le `CLAUDE.md`, l'`AGENTS.md`, les skills et les 
 
 ## Versions
 
-- Le tag `launch-vN` fige le kit entier. Un kit de fonctionnalité a son propre dossier versionné (`backlog-sync/v3`, `backlog-sync/v4` pour l'option Notion, `anti-attribution/v1`) et son tag. Les tags sont créés par toi (l'agent ne pousse pas de tag).
+- Le tag `launch-vN` fige le kit entier. Un kit de fonctionnalité a son propre dossier versionné (`backlog-sync/v5`, `anti-attribution/v2`) et son tag. Les kits marchent avec tout agent de code : la logique est dans des scripts, et les skills sont générés pour chaque agent depuis une seule source. Les tags sont créés par toi (l'agent ne pousse pas de tag).
 - Ce dépôt est la source de vérité des prompts de lancement. Le playbook Notion garde la méthode et pointe ici.
 
 ## Non testé

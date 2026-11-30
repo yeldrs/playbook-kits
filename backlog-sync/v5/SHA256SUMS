@@ -1,0 +1,15 @@
+79891dd83010c728e99db35c4c68de54117c32c5a9cd444b2b1d31471c38b1de  ./README.md
+24e3d6adef8927e7a04981293fa366853a0f1b8ea7ee835d8882a657086b89ae  ./claude/notion.settings.fragment.json
+58e678af72925b9b9cd64bc21ce122726ec44ddf50d2e0eca13212fc1f14f0bb  ./docs/BACKLOG.md
+3be9b5eabad3b64e2b1fc17a7169b1f275c1cbbdba3abc6e93a2439f9d953e79  ./docs/NOTION_REF.md
+91af0ab66c0b69c05141b0200981b64215896dee2178ab952a7498d654d680d6  ./githooks/post-commit
+6d040d9f44065a224b4e4209e9a2a01eea4cf5a5a9548e6cd93cd07087384f0e  ./githooks/pre-commit
+6a6ce8bbe801158aca219e3441c9fdddbd2d32001cfc5986b98cb2a052304694  ./tools/agents-sync.js
+42f94fbf79038dbf14809d65922b54bf866ad5ec4be48f52f93c5d3fe7967634  ./tools/backlog-check.js
+eafd68f482c350727a2f8eae92947e64ab727a0717714fae7ba3dad73d0ec757  ./tools/backlog-lib.js
+46a9b899f9a0184b4edad327054f87c33603062553cf1f73c8b1f7c74fbd461c  ./tools/done.js
+f00ac669fed96bbab1eabeb142ad682b5df7916c8da3d1ae028610b531f02ead  ./tools/kit.config.json
+bb8803060881294df942c21cbca76c4ba4cfa21c0ad22f5efefd9e89bb742ea4  ./tools/notion-ref.config.json
+5a7f0406a864ef02046de971cfa3d38162fdb9368a972ba5127fcb0b56ab5a36  ./tools/notion-ref.js
+6d43457f5c0332e412c7373c9103d084b7364125b37acd5572f46ce7e61e9efe  ./tools/package.json
+6a47b9e6d7c9b132032c847f2593a5fbd1582cc41390ce721d4196df9221412f  ./tools/skills/done.md

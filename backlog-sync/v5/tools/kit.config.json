@@ -1,0 +1,6 @@
+{
+  "test": null,
+  "notion": false,
+  "agents": ["claude", "agents"],
+  "agentDirs": {}
+}

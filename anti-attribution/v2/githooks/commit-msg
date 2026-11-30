@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuse les signatures d'outil dans le message de commit (trailers, mentions de génération,
+# noms d'outil ou de modèle). Un nom qui fait partie d'un chemin réel du dépôt (fichier suivi ou
+# dans le commit, ou son dossier) n'est pas une mention : « Ajoute opencode.json » passe si le
+# fichier existe. Règles complètes : tools/audit-attribution.js (--commit-msg).
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if ! command -v node >/dev/null 2>&1; then
+  echo "commit-msg : node introuvable, message non vérifié. Installe Node ou vérifie le message à la main." >&2
+  exit 1
+fi
+exec node tools/audit-attribution.js --commit-msg "$1"
