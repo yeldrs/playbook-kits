@@ -2,6 +2,7 @@
 // Contrôle des éditions faites par l'agent, lancé depuis la racine du projet :
 //   node _playbook/tools/kit-check.js --depart           début de session : état de départ du dossier
 //   node _playbook/tools/kit-check.js --cadrage          fin du cadrage : seul CADRAGE.md a changé depuis le départ
+//   node _playbook/tools/kit-check.js --lecture          fin d'une analyse : rien n'a changé depuis le départ
 //   node _playbook/tools/kit-check.js [--fix]            outils et hooks installés identiques au kit
 //   node _playbook/tools/kit-check.js --since <commit> [--fix]
 //                                                        en plus : fichiers modifiés depuis <commit> hors périmètre
@@ -63,23 +64,27 @@ function state() {
     try { h = crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 16); } catch (e) { /* supprimé */ }
     out[f] = `${l.slice(0, 2)} ${h}`;
   }
+  try { out['(branche)'] = `${git(['rev-parse', '--abbrev-ref', 'HEAD']).trim()} ${git(['rev-parse', 'HEAD']).trim()}`; } catch (e) { /* pas de commit */ }
   return out;
 }
 if (args.includes('--depart')) {
   fs.mkdirSync(path.dirname(SNAPSHOT), { recursive: true });
   fs.writeFileSync(SNAPSHOT, JSON.stringify(state(), null, 1));
-  say(`état de départ enregistré (${Object.keys(state()).length} fichier(s) modifié(s) ou non suivi(s)).`);
+  say('état de départ enregistré.');
   process.exit(0);
 }
-if (args.includes('--cadrage')) {
+if (args.includes('--cadrage') || args.includes('--lecture')) {
+  const allowed = args.includes('--cadrage') ? ['CADRAGE.md'] : [];
   if (!fs.existsSync(SNAPSHOT)) { console.error('kit-check : pas d\'état de départ (lance --depart au début de la session)'); process.exit(2); }
   const before = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
   const now = state();
   for (const f of new Set([...Object.keys(before), ...Object.keys(now)])) {
-    if (f === 'CADRAGE.md' || before[f] === now[f]) continue;
-    problem(`modifié pendant le cadrage : ${f} (le cadrage n'écrit que CADRAGE.md : arrête-toi et dis-le, ne corrige rien sans accord)`);
+    if (allowed.includes(f) || before[f] === now[f]) continue;
+    problem(allowed.length
+      ? `modifié pendant le cadrage : ${f} (le cadrage n'écrit que CADRAGE.md : arrête-toi et dis-le, ne corrige rien sans accord)`
+      : `modifié pendant l'analyse : ${f} (l'analyse est en lecture seule : arrête-toi et dis-le, ne corrige rien sans accord)`);
   }
-  if (!problems) say('cadrage : seul CADRAGE.md a changé.');
+  if (!problems) say(allowed.length ? 'cadrage : seul CADRAGE.md a changé.' : 'analyse : aucun fichier du projet modifié.');
   process.exit(problems ? 1 : 0);
 }
 
