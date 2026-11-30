@@ -28,7 +28,7 @@ Tu n'as besoin ni de Notion ni du réseau, sauf si un kit retenu l'exige (voir `
 
 0. **Bon dossier.** Le dossier courant doit être la racine du projet : celle qui contient `_playbook/`, et, s'il y a un dépôt git, `git rev-parse --show-toplevel`. Sinon : arrêt, une phrase, et la commande pour relancer l'agent depuis la racine (chemin exact).
 1. **Kit ignoré par git.** `git check-ignore _playbook`. S'il n'est pas ignoré : ajoute la ligne `_playbook/` au fichier donné par `git rev-parse --git-path info/exclude` (le créer au besoin, ligne à part, UTF-8, sans toucher aux autres lignes), puis revérifie. Tu ne modifies ni `.gitignore` ni aucun autre réglage git. Pas de dépôt git : rien à faire, sauf juste après un `git init` dans la session.
-2. **Déjà installé ?** Traces : `docs/BACKLOG.md` contient `Kit : backlog-sync`, ou `git ls-files` liste `tools/backlog-check.js`, `tools/notion-ref.js` ou `tools/audit-attribution.js`. Une trace suffit : fenêtre « Déjà installé », avec ce que tu as trouvé en une ligne, et trois choix : « Ne rien faire (recommandé) », « Comparer avec cette version du kit » (lecture seule, écarts dans le chat), « Reprendre une étape » (je la nomme). Rien d'autre tant que je n'ai pas choisi.
+2. **Déjà installé ?** Traces : `docs/BACKLOG.md` contient `Kit : backlog-sync`, ou `git ls-files` liste `tools/backlog-check.js`, `tools/notion-ref.js` ou `tools/audit-attribution.js`. Une trace suffit : fenêtre « Déjà installé », avec ce que tu as trouvé en une ligne, et quatre choix : « Mettre à jour / réparer (recommandé) » (lis `prompts/04-mise-a-jour.md` et exécute-le : ce qui vient d'une ancienne version du kit est mis à jour, ce que le projet a adapté est gardé, ce qui manque ou est cassé est réparé, sur une branche d'essai que tu valides) ; « Comparer seulement » (le même prompt, en lecture seule, s'arrête au tableau) ; « Reprendre une étape » (je la nomme) ; « Ne rien faire ». Rien d'autre tant que je n'ai pas choisi.
 3. **Projet existant ?** Oui si le dossier contient autre chose que `_playbook/` et des fichiers de contexte. Pas de dépôt git : arrêt, demande-moi de confirmer que tu travailles dans une copie du dossier. Puis, en lecture seule :
    - **Sauvegarde déjà faite** si le tag `pre-playbook` existe et que la branche courante n'est ni `main`, ni `master`, ni la branche par défaut (`git symbolic-ref --short refs/remotes/origin/HEAD` donne `origin/<nom>`), ni un HEAD détaché.
    - **Fichiers suivis modifiés** (`git status --porcelain --untracked-files=no`) : arrêt, liste-les, demande-moi de les commiter ou de les mettre de côté. Tu n'y touches pas.
@@ -85,6 +85,7 @@ Ouvre un nouveau terminal dans le dossier du projet, qui lance l'agent principal
 - `prompts/01-cadrage.md` : cadrer le projet (neuf ou existant), produit `CADRAGE.md` et l'audit.
 - `prompts/02-mise-en-place.md` : construire l'architecture du dépôt sur mesure.
 - `prompts/03-anti-attribution.md` : kit anti-signature IA (4 couches), appliqué par la mise en place.
+- `prompts/04-mise-a-jour.md` : mettre à jour ou réparer une mise en place déjà faite, sans casser ce que le projet a adapté.
 - `KITS.md` : kits optionnels et leur procédure.
 - `anti-attribution/` : fichiers du kit anti-signature (v1).
 - `backlog-sync/` : fichiers du kit backlog (v3 fichier seul, v4 option Notion ; v1 et v2 pour référence, à ne pas installer).

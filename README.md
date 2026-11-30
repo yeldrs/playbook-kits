@@ -28,6 +28,8 @@ Tout ce qui est technique est automatique : téléchargement au dernier tag (jam
 3. « Garder l'optimisation ? » : le bilan avant/après mesuré, puis Oui (intégré), Non (tout redevient comme avant, l'essai est archivé sous un tag) ou Ajuster (tu dis quoi, il refait et remesure).
 4. « Fin de la mise en place », après Oui : les actions qui te reviennent (avec la commande exacte), et garder ou supprimer le kit.
 
+**Projet déjà équipé par ce kit** : le même prompt le détecte et propose « Mettre à jour / réparer » (`prompts/04-mise-a-jour.md`) : ce qui vient d'une version plus ancienne du kit est mis à jour, ce que le projet a adapté est gardé (on te demande seulement quand il lui manque quelque chose du kit), ce qui manque ou est cassé est réparé. Comparaison sans tenir compte des fins de ligne, sur une branche d'essai, puis Oui, Non ou Ajuster.
+
 Ensuite : `git diff pre-playbook --stat`, lint, build et `node tools/backlog-check.js`, puis tu fusionnes toi-même et tu supprimes `_playbook/`.
 
 **Sans prompt de lancement** (alternative) : `git clone --depth 1 --branch <dernier tag> https://github.com/yeldrs/playbook-kits _playbook` à la racine du projet, ou le zip du tag (`https://github.com/yeldrs/playbook-kits/archive/refs/tags/<tag>.zip`) extrait et renommé en `_playbook/`, puis « Lis `_playbook/START.md` et suis-le. » Pas de git : copie le dossier entier et travaille dans la copie.
