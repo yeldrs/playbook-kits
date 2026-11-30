@@ -41,6 +41,8 @@ Tu n'as besoin ni de Notion ni du réseau, sauf si un kit retenu l'exige (voir `
 
 Le cadrage est surtout de la lecture : un agent secondaire, moins coûteux, peut le faire.
 
+Avant toute fenêtre : `node _playbook/tools/kit-check.js --depart` (état de départ du dossier, gardé dans `_playbook/local/`).
+
 **Fenêtre « Avant de commencer »**, avec seulement les questions utiles :
 - Toujours : « Quel est ton agent principal ? » (celui qui fera la mise en place ; un choix, ceux que tu détectes dans la config du projet en premier) et « Quels autres agents utilises-tu ? » (plusieurs choix, « Aucun » possible).
 - Projet existant, sauvegarde pas encore faite : « Sauvegarder le projet avant de commencer ? » Choix : « Oui (recommandé) » (point de retour, copie complète à côté du dossier, branche de travail ; précise le nombre de fichiers non suivis qui ne seront pas copiés) ; « Non, j'ai déjà ma sauvegarde ».
@@ -53,7 +55,9 @@ Après la fenêtre :
 
 Puis lis `prompts/01-cadrage.md` et exécute-le tel quel.
 
-**Fenêtre « Cadrage terminé »**, dès que `CADRAGE.md` est écrit. En contexte, trois lignes au plus : ce qui est fait, où, ce qui n'est pas commité. Tu ne proposes pas de faire la mise en place toi-même. Mode AUDIT SEUL : pas de question, la session s'arrête là. Sinon, une question :
+**Contrôle du cadrage**, dès que `CADRAGE.md` est écrit : `node _playbook/tools/kit-check.js --cadrage`. Un fichier signalé : arrêt, liste-le-moi, tu n'y touches plus sans mon accord.
+
+**Fenêtre « Cadrage terminé »**, après ce contrôle. En contexte, trois lignes au plus : ce qui est fait, où, ce qui n'est pas commité. Tu ne proposes pas de faire la mise en place toi-même. Mode AUDIT SEUL : pas de question, la session s'arrête là. Sinon, une question :
 - « GO : lancer la mise en place avec <agent principal> dans un nouveau terminal (recommandé) » ;
 - « Plus tard » : donne la commande à copier, en une ligne.
 
@@ -77,6 +81,7 @@ Ouvre un nouveau terminal dans le dossier du projet, qui lance l'agent principal
 ## Toujours
 
 - Jamais le cadrage et la mise en place dans la même session sans mon accord.
+- Tu ne modifies que ce que la tâche demande. Un outil ou un hook du kit ne se modifie jamais, même pour un détail : un besoin se note dans le compte rendu. Pas d'édition sans effet (commentaire, reformulation, mise en forme).
 - Aucun push, aucune réécriture d'historique, aucune clé dans un fichier ou dans la conversation.
 - Fin de session : compte rendu de six lignes au plus, dans la fenêtre de fin quand il y en a une. Ce que tu as fait automatiquement, ce qui me reste à faire, ce qui n'est pas testé.
 
@@ -87,5 +92,6 @@ Ouvre un nouveau terminal dans le dossier du projet, qui lance l'agent principal
 - `prompts/03-anti-attribution.md` : kit anti-signature IA (4 couches), appliqué par la mise en place.
 - `prompts/04-mise-a-jour.md` : mettre à jour ou réparer une mise en place déjà faite, sans casser ce que le projet a adapté.
 - `KITS.md` : kits optionnels et leur procédure.
+- `tools/kit-check.js` : contrôle des éditions (cadrage limité à `CADRAGE.md`, outils et hooks du kit intacts, périmètre d'une mise à jour).
 - `anti-attribution/` : fichiers du kit anti-signature (v2 ; v1 pour référence, à ne pas installer).
 - `backlog-sync/` : fichiers du kit backlog (v5, tout agent, Notion en option ; v1 à v4 pour référence, à ne pas installer).

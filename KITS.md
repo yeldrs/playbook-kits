@@ -39,4 +39,4 @@ Un kit est un ensemble de fichiers prêts à installer, figé par un tag. L'agen
 
 ## Faire évoluer un kit
 
-Une évolution = un nouveau dossier de version (`backlog-sync/v6/`), un nouveau tag, et une mise à jour de ce fichier. Les agents installent la version indiquée ici, jamais `main`.
+Une évolution = un nouveau dossier de version (`backlog-sync/v6/`), un nouveau tag, et une mise à jour de ce fichier et des versions en vigueur dans `tools/kit-check.js`. Les agents installent la version indiquée ici, jamais `main`.
