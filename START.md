@@ -28,7 +28,9 @@ Tu n'as besoin ni de Notion ni du réseau, sauf si un kit retenu l'exige (voir `
 
 0. **Bon dossier.** Le dossier courant doit être la racine du projet : celle qui contient `_playbook/`, et, s'il y a un dépôt git, `git rev-parse --show-toplevel`. Sinon : arrêt, une phrase, et la commande pour relancer l'agent depuis la racine (chemin exact).
 1. **Kit ignoré par git.** `git check-ignore _playbook`. S'il n'est pas ignoré : ajoute la ligne `_playbook/` au fichier donné par `git rev-parse --git-path info/exclude` (le créer au besoin, ligne à part, UTF-8, sans toucher aux autres lignes), puis revérifie. Tu ne modifies ni `.gitignore` ni aucun autre réglage git. Pas de dépôt git : rien à faire, sauf juste après un `git init` dans la session.
-2. **Déjà installé ?** Traces : `docs/BACKLOG.md` contient `Kit : backlog-sync`, ou `git ls-files` liste `tools/backlog-check.js`, `tools/done.js`, `tools/notion-ref.js` ou `tools/audit-attribution.js`. Une trace suffit : fenêtre « Déjà installé », avec ce que tu as trouvé en une ligne, et trois choix : « Mettre à jour / réparer (recommandé) » (lis `prompts/04-mise-a-jour.md` et exécute-le) ; « Auditer » (le même prompt en mode audit : tableau des écarts sans rien modifier, puis la fenêtre « Suite de l'audit ») ; « Ne rien faire ». Rien d'autre tant que je n'ai pas répondu.
+2. **Déjà installé ?** Traces : `docs/BACKLOG.md` contient `Kit : backlog-sync`, ou `git ls-files` liste `tools/backlog-check.js`, `tools/done.js`, `tools/notion-ref.js` ou `tools/audit-attribution.js`. Une trace suffit :
+   - **Analyse déjà faite** (`_playbook/local/MAJ.md` existe, `Mode : mettre à jour`) : pas de fenêtre « Déjà installé ». Tu es l'agent principal : `prompts/04-mise-a-jour.md`, étape 4. Sinon : fenêtre « Mise à jour à lancer » (GO avec l'agent principal, ou « Plus tard »).
+   - **Sinon**, fenêtre « Déjà installé », avec ce que tu as trouvé en une ligne, et la question « Que faire ? » : « Mettre à jour / réparer (recommandé) » ; « Auditer » (tableau des écarts sans rien modifier, puis la fenêtre « Suite de l'audit ») ; « Ne rien faire ». Si `_playbook/local/SESSION.md` ne donne pas l'agent principal, dans la même fenêtre : « Quel est ton agent principal ? » (celui qui appliquera la mise à jour) et « Quels autres agents utilises-tu ? », puis écris `SESSION.md` (`Mode : RESPECT` sur un projet déjà équipé). Ensuite : lis `prompts/04-mise-a-jour.md` et exécute-le (analyse, puis application par l'agent principal). Rien d'autre tant que je n'ai pas répondu.
 3. **Projet existant ?** Oui si le dossier contient autre chose que `_playbook/` et des fichiers de contexte. Pas de dépôt git : arrêt, demande-moi de confirmer que tu travailles dans une copie du dossier. Puis, en lecture seule :
    - **Sauvegarde déjà faite** si le tag `pre-playbook` existe et que la branche courante n'est ni `main`, ni `master`, ni la branche par défaut (`git symbolic-ref --short refs/remotes/origin/HEAD` donne `origin/<nom>`), ni un HEAD détaché.
    - **Fichiers suivis modifiés** (`git status --porcelain --untracked-files=no`) : arrêt, liste-les, demande-moi de les commiter ou de les mettre de côté. Tu n'y touches pas.
@@ -41,8 +43,6 @@ Tu n'as besoin ni de Notion ni du réseau, sauf si un kit retenu l'exige (voir `
 
 Le cadrage est surtout de la lecture : un agent secondaire, moins coûteux, peut le faire.
 
-Avant toute fenêtre : `node _playbook/tools/kit-check.js --depart` (état de départ du dossier, gardé dans `_playbook/local/`).
-
 **Fenêtre « Avant de commencer »**, avec seulement les questions utiles :
 - Toujours : « Quel est ton agent principal ? » (celui qui fera la mise en place ; un choix, ceux que tu détectes dans la config du projet en premier) et « Quels autres agents utilises-tu ? » (plusieurs choix, « Aucun » possible).
 - Projet existant, sauvegarde pas encore faite : « Sauvegarder le projet avant de commencer ? » Choix : « Oui (recommandé) » (point de retour, copie complète à côté du dossier, branche de travail ; précise le nombre de fichiers non suivis qui ne seront pas copiés) ; « Non, j'ai déjà ma sauvegarde ».
@@ -52,6 +52,7 @@ Après la fenêtre :
 - « Oui » : `git tag -a pre-playbook -m "Etat avant playbook"` (sauf si le tag existe), `git bundle create ../<nom du dossier du projet>-pre-playbook.bundle --all` (seule sortie du dossier, autorisée par ce choix et pour ce chemin seulement), puis `git switch -c <branche de travail>` (ou `git switch` si elle existe). Vérifie : tag, branche courante, `git bundle verify`. Un échec : arrêt, dis-le-moi.
 - « Non » : seulement la branche de travail, si tu es sur la branche par défaut.
 - Écris `_playbook/local/SESSION.md`, en UTF-8 : `Mode : RESPECT`, `AUDIT SEUL` ou `COMPLET` ; `Agent principal : <nom>` ; `Autres agents : <noms ou aucun>`.
+- Puis `node _playbook/tools/kit-check.js --depart` (état de départ du dossier et de la branche, gardé dans `_playbook/local/`).
 
 Puis lis `prompts/01-cadrage.md` et exécute-le tel quel.
 

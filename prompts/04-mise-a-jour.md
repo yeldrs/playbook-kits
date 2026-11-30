@@ -2,6 +2,11 @@ Règle dure : tu ne sors pas de ce dossier, sauf si je te le demande pour un che
 
 OBJECTIF : mettre à jour ou réparer une mise en place déjà faite avec ce kit, sans casser ce que le projet a adapté. Tu suis `START.md` (« Comment tu me parles ») : décisions par fenêtres, technique automatique. Du réel, sinon rien : chaque écart cite le fichier et la preuve.
 
+DEUX TEMPS, comme cadrage et mise en place :
+- ANALYSE (étapes 1 à 3), par n'importe quel agent, un secondaire de préférence : lecture seule. Au début, `node _playbook/tools/kit-check.js --depart`. Tu ne modifies aucun fichier du projet, tu ne changes pas de branche : tu écris seulement dans `_playbook/local/` (tests jetables compris). À la fin, `node _playbook/tools/kit-check.js --lecture` : un fichier signalé, arrêt, dis-le-moi.
+- APPLICATION (étapes 4 et 5), par l'agent principal seulement (`_playbook/local/SESSION.md`), à partir de `_playbook/local/MAJ.md`, sans refaire l'analyse.
+Lieu de travail : toujours le dossier courant, même si le projet impose des worktrees (`_playbook/` n'existe pas dans un worktree). Branche : le format imposé par les instructions du projet s'il y en a un.
+
 1. INVENTAIRE (lecture seule). La liste vient des tableaux « Fichiers et destination » des README des kits présents dans `_playbook/` actuels (`backlog-sync/v5`, `anti-attribution/v2`), plus :
    - conventions du kit backlog : `docs/BACKLOG.md`, `docs/BACKLOG_ARCHIVE.md`, `docs/tasks/`, `docs/tasks/inbox/` ;
    - réglages : `git config core.hooksPath` (attendu `.githooks`), `_playbook/` ignoré, hooks exécutables, fins de ligne des hooks (LF obligatoire pour un script shell) ;
@@ -25,13 +30,20 @@ OBJECTIF : mettre à jour ou réparer une mise en place déjà faite avec ce kit
    - ANCIEN : mis à jour. MANQUANT : créé. RÉGLAGE CASSÉ : réparé, sauf un réglage réservé au propriétaire (`core.hooksPath`), gardé pour la fenêtre de fin.
    - ADAPTÉ auquel il manque quelque chose du kit actuel (une garde, une règle, une fonction) : ta version est gardée, seul le manque y est ajouté. ADAPTÉ qui n'a que des ajouts ou des reformulations du projet : gardé tel quel.
    - FUSIONNÉ : les règles du kit absentes sont ajoutées, les ajouts du projet restent.
-   Le tableau du classement (élément | catégorie | preuve | action) va dans le récapitulatif de l'étape 5, pas dans une fenêtre.
+   PLAN : écris `_playbook/local/MAJ.md`, en UTF-8, pour l'agent principal :
+   - en tête : `Commit : <git rev-parse HEAD>`, `Kit : <tag de _playbook>`, `Analyse : <ton agent>`, `Mode : mettre à jour` ou `audit` ;
+   - le tableau du classement : élément | catégorie | preuve | action précise (fichier source à copier, lignes à ajouter et où, contenu à reporter dans `tools/skills/done.md`, réglage à réparer) ;
+   - Contrôles avant : chaque contrôle de l'étape 1 avec son résultat mesuré (l'application les reprend sans les relancer) ;
+   - Préservation et CE QUI SE PERD, avec l'impact ;
+   - les points que l'analyse n'a pas pu trancher.
+   Le tableau va aussi dans le récapitulatif de l'étape 5, pas dans une fenêtre.
+   FIN DE L'ANALYSE. Tu es l'agent principal : passe à l'étape 4. Sinon, fenêtre « Analyse terminée » : trois lignes au plus de contexte (nombre d'éléments par catégorie, ce qui se perd), puis « GO : appliquer avec <agent principal> dans un nouveau terminal (recommandé) » ou « Plus tard » (commande à copier). Sur GO : « Lancer l'agent principal » de `START.md`. Tu ne fais pas l'application toi-même.
    MODE AUDIT (choix « Auditer » dans START.md) : rien n'est modifié. Rends le tableau du classement dans le chat, puis la fenêtre « Suite de l'audit » :
-   - « Tout mettre à jour / réparer (recommandé) » : la suite de ce prompt, comme en mode « Mettre à jour / réparer » ;
-   - « Choisir ce que je reprends » : une question à choix multiples, une option par élément ou groupe d'éléments (par exemple « Mettre à jour les fichiers anciens », « Créer les manquants », « Réparer les réglages », « Ajouter à <fichier adapté> ce qui manque »), 4 options au plus, regroupe au besoin. Seuls les éléments cochés passent à l'étape 4 ;
+   - « Tout mettre à jour / réparer (recommandé) » : la suite de ce prompt, comme en mode « Mettre à jour / réparer » (`Mode : mettre à jour` dans `MAJ.md`, puis FIN DE L'ANALYSE) ;
+   - « Choisir ce que je reprends » : une question à choix multiples, une option par élément ou groupe d'éléments (par exemple « Mettre à jour les fichiers anciens », « Créer les manquants », « Réparer les réglages », « Ajouter à <fichier adapté> ce qui manque »), 4 options au plus, regroupe au besoin. Seuls les éléments cochés restent dans `MAJ.md` (les autres y sont marqués « non repris »), puis FIN DE L'ANALYSE ;
    - « Ne rien faire » : fin de session, rien n'est modifié.
 
-4. APPLICATION, sur une branche d'essai, comme l'étape 5 de `02-mise-en-place.md` (`_playbook/local/ESSAI.md`, `git switch -c <branche courante>-essai`, rien ne sort du dépôt, un commit local par catégorie, message neutre).
+4. APPLICATION, par l'agent principal. Relis `_playbook/local/MAJ.md`. Si son `Commit :` n'est plus `git rev-parse HEAD`, ou si des fichiers suivis sont modifiés : refais seulement le classement des éléments touchés depuis (`git diff --name-only <commit de MAJ.md>`), et dis-le dans le récapitulatif. Tu appliques les actions du plan, rien de plus ; une action qui te semble fausse est corrigée et notée dans le récapitulatif, pas ignorée. Puis, sur une branche d'essai, comme l'étape 5 de `02-mise-en-place.md` (`_playbook/local/ESSAI.md`, `git switch -c <branche courante>-essai`, rien ne sort du dépôt, un commit local par catégorie, message neutre).
    - Fichiers du kit copiés tels quels depuis `_playbook/`, puis mis aux fins de ligne du projet (règles de `.gitattributes`, sinon celles des fichiers voisins), sauf les hooks et scripts shell, toujours en LF. Si le projet n'a pas de règle qui garde les hooks en LF, propose la ligne `.githooks/* text eol=lf` dans `.gitattributes` (dans le même tableau, même fenêtre).
    - Ajout dans un fichier ADAPTÉ : seulement ce qui manque par rapport au kit, les ajouts et reformulations du projet restent intacts.
    - Aucune autre édition : un outil ou un hook du kit est copié, jamais modifié ; pas de commentaire ajouté, pas de reformulation. Un besoin que le kit ne couvre pas va dans le récapitulatif, sans être appliqué.
