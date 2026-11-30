@@ -31,7 +31,7 @@ OBJECTIF : mettre à jour ou réparer une mise en place déjà faite avec ce kit
    - Ajouts du projet dans les fichiers FUSIONNÉ : jamais retirés.
    - Rien n'est supprimé ; un fichier que le kit ne prévoit plus est signalé, pas retiré.
 
-5. CONTRÔLE ET DÉCISION. Relance les contrôles de l'étape 1, puis un bilan court (avant | après : nombre d'éléments par catégorie, contrôles en échec, tests). Puis la fenêtre « Garder la mise à jour ? » et ses trois choix, exactement comme l'étape 9 de `02-mise-en-place.md` (Oui : fusion dans la branche courante ; Non : essai archivé sous un tag, retour exact ; Ajuster).
+5. CONTRÔLE ET DÉCISION. Relance les contrôles de l'étape 1, puis un bilan court (avant | après : nombre d'éléments par catégorie, contrôles en échec, tests). Puis le récapitulatif ancien / nouveau et la fenêtre de décision, exactement comme l'étape 9 de `02-mise-en-place.md` : ce qui se perd avec son impact (un fichier adapté remplacé par la version du kit perd les ajouts du projet), puis « Oui, appliquer tout » ou « Non, annuler » (ma réponse libre pour ajuster).
 
 RENDU : six lignes au plus, dans la fenêtre de fin : ce qui a été mis à jour, créé, réparé, gardé ; ce qui me reste à faire (avec la commande exacte pour mon shell) ; ce qui n'est pas testé.
 

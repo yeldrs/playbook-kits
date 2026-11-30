@@ -25,7 +25,7 @@ Tout ce qui est technique est automatique : téléchargement au dernier tag (jam
 **Session 2, mise en place** (ton agent principal) :
 1. « Lancer l'essai » : le plan en quelques lignes, et les points à trancher.
 2. Il construit sur une branche d'essai, teste et remesure.
-3. « Garder l'optimisation ? » : le bilan avant/après mesuré, puis Oui (intégré), Non (tout redevient comme avant, l'essai est archivé sous un tag) ou Ajuster (tu dis quoi, il refait et remesure).
+3. « Appliquer le nouveau dépôt ? » : le récapitulatif ancien / nouveau (bilan mesuré, ce qui est préservé, ce qui se perd et son impact), puis Oui (tout est appliqué) ou Non (tout redevient comme avant, l'essai est archivé sous un tag). Pour ajuster, réponds librement : il refait et remesure.
 4. « Fin de la mise en place », après Oui : les actions qui te reviennent (avec la commande exacte), et garder ou supprimer le kit.
 
 **Projet déjà équipé par ce kit** : le même prompt le détecte et propose « Mettre à jour / réparer » (`prompts/04-mise-a-jour.md`) : ce qui vient d'une version plus ancienne du kit est mis à jour, ce que le projet a adapté est gardé (on te demande seulement quand il lui manque quelque chose du kit), ce qui manque ou est cassé est réparé. Comparaison sans tenir compte des fins de ligne, sur une branche d'essai, puis Oui, Non ou Ajuster.
