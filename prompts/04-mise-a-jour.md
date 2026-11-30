@@ -15,14 +15,14 @@ OBJECTIF : mettre à jour ou réparer une mise en place déjà faite avec ce kit
    - MANQUANT : prévu par le kit, absent ;
    - RÉGLAGE CASSÉ : réglage ou contrôle de l'étape 1 en échec.
 
-3. RENDU DU CLASSEMENT dans le chat : un tableau (élément | catégorie | preuve | action proposée), puis fenêtre « Mise à jour du kit », avec seulement les questions utiles :
-   - « Mettre à jour les N fichiers anciens ? » : « Oui (recommandé) » ou « Non » ;
-   - « Créer les N éléments manquants ? » (liste courte) : « Oui (recommandé) » ou « Non » ;
-   - « Réparer les N réglages ? » : « Oui (recommandé) » ou « Non ». Un réglage réservé au propriétaire (`core.hooksPath`) n'est pas fait par toi : il passe dans la fenêtre de fin ;
-   - une question par fichier ADAPTÉ auquel il manque quelque chose que la version du kit actuel contient (une garde, une règle, une fonction ; 4 questions au plus par fenêtre, une fenêtre de plus si besoin) : « Garder ma version et y ajouter ce qui manque (recommandé) » (précise le manque en une ligne), « Garder ma version telle quelle », « Prendre la version du kit » (ce que le projet perd, en une ligne). Un fichier ADAPTÉ qui n'a que des ajouts ou des reformulations du projet n'est pas une question : il est gardé et listé comme tel.
-   MODE AUDIT (choix « Auditer » dans START.md) : rien n'est modifié avant cette fenêtre. Après le tableau, fenêtre « Suite de l'audit » :
-   - « Tout mettre à jour / réparer (recommandé) » : la fenêtre « Mise à jour du kit » ci-dessus, puis la suite normale ;
-   - « Choisir ce que je reprends » : une question à choix multiples, une option par élément ou groupe d'éléments à traiter (par exemple « Mettre à jour les fichiers anciens », « Créer les manquants », « Réparer les réglages », « Ajouter à <fichier adapté> ce qui manque »), 4 options au plus, regroupe au besoin. Seuls les éléments cochés passent à l'étape 4 ;
+3. CE QUE TU APPLIQUES, sans fenêtre en mode « Mettre à jour / réparer » : tout ce qui est recommandé.
+   - ANCIEN : mis à jour. MANQUANT : créé. RÉGLAGE CASSÉ : réparé, sauf un réglage réservé au propriétaire (`core.hooksPath`), gardé pour la fenêtre de fin.
+   - ADAPTÉ auquel il manque quelque chose du kit actuel (une garde, une règle, une fonction) : ta version est gardée, seul le manque y est ajouté. ADAPTÉ qui n'a que des ajouts ou des reformulations du projet : gardé tel quel.
+   - FUSIONNÉ : les règles du kit absentes sont ajoutées, les ajouts du projet restent.
+   Le tableau du classement (élément | catégorie | preuve | action) va dans le récapitulatif de l'étape 5, pas dans une fenêtre.
+   MODE AUDIT (choix « Auditer » dans START.md) : rien n'est modifié. Rends le tableau du classement dans le chat, puis la fenêtre « Suite de l'audit » :
+   - « Tout mettre à jour / réparer (recommandé) » : la suite de ce prompt, comme en mode « Mettre à jour / réparer » ;
+   - « Choisir ce que je reprends » : une question à choix multiples, une option par élément ou groupe d'éléments (par exemple « Mettre à jour les fichiers anciens », « Créer les manquants », « Réparer les réglages », « Ajouter à <fichier adapté> ce qui manque »), 4 options au plus, regroupe au besoin. Seuls les éléments cochés passent à l'étape 4 ;
    - « Ne rien faire » : fin de session, rien n'est modifié.
 
 4. APPLICATION, sur une branche d'essai, comme l'étape 5 de `02-mise-en-place.md` (`_playbook/local/ESSAI.md`, `git switch -c <branche courante>-essai`, rien ne sort du dépôt, un commit local par catégorie, message neutre).
@@ -31,7 +31,12 @@ OBJECTIF : mettre à jour ou réparer une mise en place déjà faite avec ce kit
    - Ajouts du projet dans les fichiers FUSIONNÉ : jamais retirés.
    - Rien n'est supprimé ; un fichier que le kit ne prévoit plus est signalé, pas retiré.
 
-5. CONTRÔLE ET DÉCISION. Relance les contrôles de l'étape 1, puis un bilan court (avant | après : nombre d'éléments par catégorie, contrôles en échec, tests). Puis la fenêtre « Garder la mise à jour ? » et ses trois choix, exactement comme l'étape 9 de `02-mise-en-place.md` (Oui : fusion dans la branche courante ; Non : essai archivé sous un tag, retour exact ; Ajuster).
+5. CONTRÔLE ET DÉCISION. Relance les contrôles de l'étape 1. Puis, dans le chat, le RÉCAPITULATIF ANCIEN / NOUVEAU, pour que je juge si la mise à jour est utile :
+   - un tableau : élément | catégorie | avant | après | ce que ça apporte (une phrase concrète : garde ajoutée, contrôle qui passe, convention respectée) | preuve (commande ou fichier) ;
+   - une ligne par contrôle : avant (résultat mesuré) | après (résultat mesuré) ;
+   - la ligne Préservation (fichiers adaptés et ajouts du projet gardés, perdus : 0 sauf décision explicite) et CE QUI SE PERD avec l'impact, ou « rien ne se perd » ;
+   - un verdict en une phrase : utile, neutre (rien d'important ne change) ou à éviter, avec la raison. Neutre ou à éviter : « Non, annuler » devient le choix recommandé.
+   Puis la fenêtre « Appliquer la mise à jour ? », comme l'étape 9 de `02-mise-en-place.md` : « Oui, appliquer tout » ou « Non, annuler », ma réponse libre servant à ajuster.
 
 RENDU : six lignes au plus, dans la fenêtre de fin : ce qui a été mis à jour, créé, réparé, gardé ; ce qui me reste à faire (avec la commande exacte pour mon shell) ; ce qui n'est pas testé.
 
