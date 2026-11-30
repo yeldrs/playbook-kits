@@ -20,7 +20,10 @@ OBJECTIF : mettre à jour ou réparer une mise en place déjà faite avec ce kit
    - « Créer les N éléments manquants ? » (liste courte) : « Oui (recommandé) » ou « Non » ;
    - « Réparer les N réglages ? » : « Oui (recommandé) » ou « Non ». Un réglage réservé au propriétaire (`core.hooksPath`) n'est pas fait par toi : il passe dans la fenêtre de fin ;
    - une question par fichier ADAPTÉ auquel il manque quelque chose que la version du kit actuel contient (une garde, une règle, une fonction ; 4 questions au plus par fenêtre, une fenêtre de plus si besoin) : « Garder ma version et y ajouter ce qui manque (recommandé) » (précise le manque en une ligne), « Garder ma version telle quelle », « Prendre la version du kit » (ce que le projet perd, en une ligne). Un fichier ADAPTÉ qui n'a que des ajouts ou des reformulations du projet n'est pas une question : il est gardé et listé comme tel.
-   Mode « Comparer seulement » (START.md) : arrête-toi après ce tableau, sans fenêtre de décision, sauf une : « Passer à la mise à jour ? » (« Oui » ou « Non, rien d'autre »).
+   MODE AUDIT (choix « Auditer » dans START.md) : rien n'est modifié avant cette fenêtre. Après le tableau, fenêtre « Suite de l'audit » :
+   - « Tout mettre à jour / réparer (recommandé) » : la fenêtre « Mise à jour du kit » ci-dessus, puis la suite normale ;
+   - « Choisir ce que je reprends » : une question à choix multiples, une option par élément ou groupe d'éléments à traiter (par exemple « Mettre à jour les fichiers anciens », « Créer les manquants », « Réparer les réglages », « Ajouter à <fichier adapté> ce qui manque »), 4 options au plus, regroupe au besoin. Seuls les éléments cochés passent à l'étape 4 ;
+   - « Ne rien faire » : fin de session, rien n'est modifié.
 
 4. APPLICATION, sur une branche d'essai, comme l'étape 5 de `02-mise-en-place.md` (`_playbook/local/ESSAI.md`, `git switch -c <branche courante>-essai`, rien ne sort du dépôt, un commit local par catégorie, message neutre).
    - Fichiers du kit copiés tels quels depuis `_playbook/`, puis mis aux fins de ligne du projet (règles de `.gitattributes`, sinon celles des fichiers voisins), sauf les hooks et scripts shell, toujours en LF. Si le projet n'a pas de règle qui garde les hooks en LF, propose la ligne `.githooks/* text eol=lf` dans `.gitattributes` (dans le même tableau, même fenêtre).
