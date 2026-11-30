@@ -34,11 +34,12 @@ OBJECTIF : mettre à jour ou réparer une mise en place déjà faite avec ce kit
 4. APPLICATION, sur une branche d'essai, comme l'étape 5 de `02-mise-en-place.md` (`_playbook/local/ESSAI.md`, `git switch -c <branche courante>-essai`, rien ne sort du dépôt, un commit local par catégorie, message neutre).
    - Fichiers du kit copiés tels quels depuis `_playbook/`, puis mis aux fins de ligne du projet (règles de `.gitattributes`, sinon celles des fichiers voisins), sauf les hooks et scripts shell, toujours en LF. Si le projet n'a pas de règle qui garde les hooks en LF, propose la ligne `.githooks/* text eol=lf` dans `.gitattributes` (dans le même tableau, même fenêtre).
    - Ajout dans un fichier ADAPTÉ : seulement ce qui manque par rapport au kit, les ajouts et reformulations du projet restent intacts.
+   - Aucune autre édition : un outil ou un hook du kit est copié, jamais modifié ; pas de commentaire ajouté, pas de reformulation. Un besoin que le kit ne couvre pas va dans le récapitulatif, sans être appliqué.
    - Ajouts du projet dans les fichiers FUSIONNÉ : jamais retirés.
    - Rien n'est supprimé, sauf l'ancien `/done` dans les conditions de la MIGRATION ; un autre fichier que le kit ne prévoit plus est signalé, pas retiré.
    - Après les copies : `node tools/agents-sync.js`, puis `--check`.
 
-5. CONTRÔLE ET DÉCISION. Relance les contrôles de l'étape 1. Puis, dans le chat, le RÉCAPITULATIF ANCIEN / NOUVEAU, pour que je juge si la mise à jour est utile :
+5. CONTRÔLE ET DÉCISION. `node _playbook/tools/kit-check.js --since <commit de départ> --fix` : un outil du kit modifié est remis à l'identique, un hook où seuls des commentaires ont été ajoutés aussi. Un fichier hors périmètre est remis dans son état de départ (`git checkout <commit de départ> -- <fichier>`, commit « Retire une modification hors périmètre ») et listé dans le récapitulatif. Une ligne du kit absente d'un hook se répare. Relance jusqu'à « rien à signaler ». Puis relance les contrôles de l'étape 1. Puis, dans le chat, le RÉCAPITULATIF ANCIEN / NOUVEAU, pour que je juge si la mise à jour est utile :
    - un tableau : élément | catégorie | avant | après | ce que ça apporte (une phrase concrète : garde ajoutée, contrôle qui passe, convention respectée) | preuve (commande ou fichier) ;
    - une ligne par contrôle : avant (résultat mesuré) | après (résultat mesuré) ;
    - la ligne Préservation (fichiers adaptés et ajouts du projet gardés, perdus : 0 sauf décision explicite) et CE QUI SE PERD avec l'impact, ou « rien ne se perd » ;
